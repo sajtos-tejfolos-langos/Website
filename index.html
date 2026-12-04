@@ -1,351 +1,500 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Levente Grozly || IT Expert & HBO ICT</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #020406;
-            --accent: #fde6a6; 
-            --card: rgba(255, 255, 255, 0.03); 
-            --border: rgba(253, 230, 166, 0.15); 
-            --text: #e2e8f0;
-            --text-dim: #8a99ae;
-            --terminal-green: #4ade80;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Levente Grozly | Junior System Administrator</title>
+<meta name="description" content="Levente Grozly, Junior System Administrator in Groningen. Linux and Windows Server, Active Directory, Cisco and Fortinet networking, Ansible automation and databases.">
+<link rel="canonical" href="https://leventegrozly.nl/">
+<meta name="theme-color" content="#f7f6f3">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://leventegrozly.nl/">
+<meta property="og:title" content="Levente Grozly | Junior System Administrator">
+<meta property="og:description" content="Junior System Administrator in Groningen. Systems, networking, automation and security.">
+<meta property="og:image" content="https://leventegrozly.nl/me.jpg">
+<link rel="icon" href="me.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f6f3;
+    --paper: #ffffff;
+    --ink: #1a1d21;
+    --body: #3d434b;
+    --muted: #646b74;
+    --line: #e4e2dc;
+    --accent: #1f4e79;
+    --accent-soft: #e8eef5;
+    --serif: "Source Serif 4", Georgia, serif;
+    --sans: "Public Sans", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--body); font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 28px; }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background-color: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px 10px; }
+  /* nav */
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; }
+  .nav .mark { font: 600 15px var(--sans); color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+  .nav-links { display: flex; align-items: center; gap: 24px; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 14.5px; }
+  .nav-links a:hover { color: var(--ink); }
+  .langs { display: flex; gap: 2px; border: 1px solid var(--line); border-radius: 8px; padding: 2px; background: var(--paper); }
+  .langs button { background: none; border: 0; border-radius: 6px; color: var(--muted); font: 500 12.5px var(--sans); padding: 6px 11px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .langs button:not([aria-pressed="true"]):hover { color: var(--ink); }
 
-        .bg-layer { position: fixed; inset: 0; z-index: -1; background-image: radial-gradient(circle at 2px 2px, var(--border) 1px, transparent 0); background-size: 45px 45px; mask-image: radial-gradient(circle at center, black, transparent 90%); }
+  /* header */
+  .hero { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; padding: 56px 0 52px; border-bottom: 1px solid var(--line); }
+  .eyebrow { font-size: 14px; font-weight: 500; color: var(--accent); }
+  h1 { font: 600 clamp(40px, 6.4vw, 64px)/1.04 var(--serif); color: var(--ink); letter-spacing: -0.02em; margin: 10px 0 18px; }
+  .lede { font-size: 18.5px; line-height: 1.6; color: var(--body); max-width: 56ch; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 22px; font-size: 14.5px; color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 8px; font: 500 15px var(--sans); text-decoration: none; border: 1px solid var(--line); background: var(--paper); color: var(--ink); transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease; }
+  .btn:hover { border-color: #c9c6bd; }
+  .btn:active { transform: scale(0.98); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { background: #183f63; }
+  .btn svg { width: 16px; height: 16px; }
+  .portrait { width: 200px; height: 240px; border-radius: 14px; object-fit: cover; box-shadow: 0 1px 2px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.08); }
 
-        .bento-container { 
-            display: grid; 
-            grid-template-columns: 380px 1fr; 
-            grid-template-rows: 1fr auto; 
-            gap: 16px; 
-            width: 96vw; 
-            height: 92vh; 
-            max-width: 1600px; 
-            z-index: 1; 
-        }
-        
-        .tile { 
-            background: var(--card); 
-            backdrop-filter: blur(20px); 
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--border); 
-            border-radius: 20px; 
-            padding: 32px; 
-            overflow: hidden; 
-            display: flex; 
-            flex-direction: column;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-        }
+  /* sections */
+  section { display: grid; grid-template-columns: 200px 1fr; gap: 32px; padding: 52px 0; border-bottom: 1px solid var(--line); }
+  section > h2 { font: 600 22px/1.3 var(--serif); color: var(--ink); }
 
-        .sidebar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; gap: 15px; }
-        .profile-img { width: 90px; height: 90px; border-radius: 20px; border: 2px solid var(--accent); box-shadow: 0 0 15px rgba(253, 230, 166, 0.25); object-fit: cover; flex-shrink: 0; }
+  /* experience */
+  .item { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; padding-bottom: 26px; margin-bottom: 26px; border-bottom: 1px solid var(--line); }
+  .item:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
+  .item h3 { font: 600 17.5px/1.4 var(--sans); color: var(--ink); }
+  .item .org { color: var(--muted); font-size: 15px; }
+  .item .when { font-size: 14px; color: var(--muted); white-space: nowrap; text-align: right; }
+  .item p { grid-column: 1 / -1; margin-top: 6px; font-size: 15.5px; }
+  .item ul { grid-column: 1 / -1; margin-top: 8px; padding-left: 20px; font-size: 15.5px; }
+  .item li { margin-top: 4px; padding-left: 2px; }
+  .item li::marker { color: #a8a49b; }
+  .card.wide { grid-column: 1 / -1; }
+  .current { display: inline-block; font-size: 12px; font-weight: 600; color: #2f7a50; background: #e7f3ec; padding: 3px 9px; border-radius: 5px; margin-left: 8px; vertical-align: 2px; }
 
-        /* LANGUAGE LOGIC */
-        input[name="lang"] { display: none; }
-        .lang-en, .lang-nl, .lang-hu { display: none !important; }
-        #en:checked ~ .bento-container .lang-en { display: block !important; }
-        #en:checked ~ .bento-container span.lang-en { display: inline-block !important; }
-        #nl:checked ~ .bento-container .lang-nl { display: block !important; }
-        #nl:checked ~ .bento-container span.lang-nl { display: inline-block !important; }
-        #hu:checked ~ .bento-container .lang-hu { display: block !important; }
-        #hu:checked ~ .bento-container span.lang-hu { display: inline-block !important; }
+  /* skills */
+  .skills { display: grid; gap: 22px; }
+  .skill-row { display: grid; grid-template-columns: 170px 1fr; gap: 16px; align-items: baseline; }
+  .skill-row h3 { font: 600 14.5px var(--sans); color: var(--ink); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font-size: 14px; padding: 5px 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; color: var(--body); }
 
-        .lang-switch { display: flex; gap: 8px; margin-bottom: 20px; }
-        .lang-btn { font-size: 0.65rem; padding: 6px 14px; border: 1px solid var(--border); cursor: pointer; border-radius: 6px; opacity: 0.4; transition: 0.2s; color: var(--text-dim); background: transparent; }
-        #en:checked ~ .bento-container label[for="en"], #nl:checked ~ .bento-container label[for="nl"], #hu:checked ~ .bento-container label[for="hu"] { opacity: 1; border-color: var(--accent); color: var(--accent); background: rgba(253, 230, 166, 0.05); }
+  /* projects */
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+  .card .kind { font-size: 13px; font-weight: 500; color: var(--accent); }
+  .card h3 { font: 600 17px/1.35 var(--sans); color: var(--ink); margin: 6px 0 8px; }
+  .card p { font-size: 15px; }
 
-        h1 { font-family: 'Space Grotesk', sans-serif; font-size: 2.2rem; color: var(--accent); line-height: 1.1; margin: 0; }
-        .about-me-box { font-size: 0.9rem; line-height: 1.6; color: var(--text-dim); margin-bottom: 25px; border-bottom: 1px solid var(--border); padding-bottom: 25px; }
-        
-        .tech-label { font-size: 0.65rem; color: var(--accent); letter-spacing: 2px; font-weight: 700; margin-bottom: 12px; }
-        .tech-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-        .tech-tag { font-size: 0.75rem; border: 1px solid var(--border); padding: 5px 12px; border-radius: 8px; background: rgba(255,255,255,0.02); }
-        .spacer-line { height: 1px; background: var(--border); margin: 35px 0; width: 100%; }
+  /* certificates */
+  .certs { list-style: none; }
+  .certs li { display: grid; grid-template-columns: 1fr auto; gap: 2px 24px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .certs li:first-child { padding-top: 0; }
+  .certs li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .certs b { color: var(--ink); font-weight: 600; grid-column: 1; }
+  .certs .iss { grid-column: 1; }
+  .certs .iss { color: var(--muted); font-size: 14.5px; }
+  .certs .when { color: var(--muted); font-size: 14px; white-space: nowrap; text-align: right; grid-row: 1 / span 2; grid-column: 2; align-self: center; }
 
-        /* TABS */
-        input[name="tabs"] { display: none; }
-        .tab-triggers { display: flex; gap: 24px; margin-bottom: 20px; border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
-        .tab-label { font-family: 'Space Grotesk', sans-serif; font-size: 0.75rem; color: var(--text-dim); cursor: pointer; padding-bottom: 10px; text-transform: uppercase; transition: 0.3s; white-space: nowrap; }
-        #tab-edu:checked ~ .tab-triggers label[for="tab-edu"], #tab-exp:checked ~ .tab-triggers label[for="tab-exp"], #tab-proj:checked ~ .tab-triggers label[for="tab-proj"], #tab-cert:checked ~ .tab-triggers label[for="tab-cert"] { color: var(--accent); border-bottom: 2px solid var(--accent); }
+  /* contact */
+  .contact p { font-size: 17px; max-width: 52ch; }
+  .contact .actions { margin-top: 20px; }
 
-        .tab-content { display: none; height: 100%; overflow-y: auto; scrollbar-width: none; }
-        #tab-edu:checked ~ .content-edu, #tab-exp:checked ~ .content-exp, #tab-proj:checked ~ .content-proj, #tab-cert:checked ~ .content-cert { display: block; }
+  footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 28px 0 40px; font-size: 13.5px; color: var(--muted); }
 
-        /* ITEMS */
-        input[type="checkbox"] { display: none; }
-        .item-card { border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; background: rgba(255, 255, 255, 0.01); }
-        .item-header { padding: 18px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 10px; }
-        .glow-text { color: var(--accent); text-shadow: 0 0 12px rgba(253, 230, 166, 0.4); font-weight: 700; }
-        .sep { margin: 0 8px; color: var(--border); font-weight: 300; }
-        .item-body { max-height: 1000px; padding: 10px 18px 20px; opacity: 1; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 0.85rem; line-height: 1.6; transition: 0.3s ease; overflow: hidden; }
-        input[type="checkbox"]:checked + label + .item-body { max-height: 0; padding: 0 18px; opacity: 0; border-top: none; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
-        /* FOOTER & X-RAY STATUS BUTTON */
-        .footer { grid-column: span 2; display: flex; justify-content: center; align-items: center; min-height: 90px; padding: 0 32px; position: relative; background: var(--card); border: 1px solid var(--border); }
-        .footer-left { position: absolute; left: 32px; display: flex; flex-direction: column; gap: 4px; }
-        .footer-links { display: flex; gap: 40px; }
-        .footer-right { position: absolute; right: 32px; }
-        
-        .footer-links a { 
-            color: var(--text-dim); 
-            text-decoration: none; 
-            font-weight: 600; 
-            font-size: 0.75rem; 
-            transition: 0.3s; 
-            letter-spacing: 1px;
-            position: relative;
-        }
-        
-        .footer-links a:hover { 
-            color: var(--accent); 
-            text-shadow: 0 0 10px rgba(253, 230, 166, 0.5);
-        }
+  /* hidden terminal (press ~ ) */
+  .term-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(20, 22, 26, 0.55); display: none; align-items: center; justify-content: center; padding: 16px; }
+  .term-backdrop.open { display: flex; }
+  .term { width: min(720px, 100%); height: min(460px, 82vh); background: #0f1216; border-radius: 12px; display: flex; flex-direction: column; overflow: hidden; font: 13.5px/1.6 var(--mono); color: #e6edf3; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
+  .term-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid #222a33; color: #8b98a8; font-size: 12px; }
+  .term-bar i { width: 11px; height: 11px; border-radius: 50%; }
+  .term-bar span { margin-left: 8px; }
+  .term-bar button { margin-left: auto; background: none; border: 0; color: #8b98a8; font: inherit; cursor: pointer; padding: 2px 6px; }
+  .term-out { flex: 1; overflow-y: auto; padding: 14px 16px 4px; white-space: pre-wrap; word-break: break-word; }
+  .term-out .g { color: #3fb950; } .term-out .y { color: #e3b341; } .term-out .d { color: #8b98a8; } .term-out .r { color: #f85149; } .term-out .b { color: #58a6ff; }
+  .term-in { display: flex; gap: 8px; padding: 6px 16px 14px; }
+  .term-in label { color: #3fb950; white-space: nowrap; }
+  .term-in input { flex: 1; min-width: 0; background: none; border: 0; outline: none; color: #e6edf3; font: inherit; caret-color: #3fb950; }
 
-        .status-indicator { 
-            position: relative;
-            display: flex; 
-            align-items: center; 
-            gap: 10px; 
-            padding: 10px 18px; 
-            background: rgba(74, 222, 128, 0.05); 
-            border: 1px solid rgba(74, 222, 128, 0.15); 
-            border-radius: 14px; 
-            color: var(--terminal-green); 
-            font-weight: 600; 
-            font-size: 0.75rem; 
-            white-space: nowrap; 
-            cursor: pointer;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            min-width: 210px;
-            overflow: hidden;
-        }
-
-        .status-text-wrapper { position: relative; width: 100%; display: flex; align-items: center; }
-        .default-text { transition: transform 0.4s ease, opacity 0.4s ease; display: block; }
-        .hover-text { position: absolute; left: 0; opacity: 0; transform: translateX(-10px); font-family: 'Fira Code', monospace; transition: all 0.4s ease; color: var(--terminal-green); }
-
-        .status-indicator:hover { background: rgba(74, 222, 128, 0.1); border-color: var(--terminal-green); box-shadow: 0 0 15px rgba(74, 222, 128, 0.1); }
-        .status-indicator:hover .default-text { opacity: 0; transform: translateX(20px); filter: blur(4px); }
-        .status-indicator:hover .hover-text { opacity: 1; transform: translateX(0); }
-
-        .dot { height: 8px; width: 8px; background-color: var(--terminal-green); border-radius: 50%; box-shadow: 0 0 10px var(--terminal-green); animation: pulse 2s infinite; flex-shrink: 0; }
-        @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.3); opacity: 0.7; } }
-
-        /* MOBILE RESPONSIVE */
-        @media (max-width: 850px) {
-            body { padding: 10px; align-items: flex-start; }
-            .bento-container { grid-template-columns: 1fr; grid-template-rows: auto auto auto auto; height: auto; width: 100%; gap: 12px; }
-            .tile { padding: 24px; height: auto; }
-            .tab-content { overflow-y: visible; }
-            h1 { font-size: 1.8rem; }
-            .footer { grid-column: span 1; flex-direction: column; gap: 20px; padding: 30px 20px; min-height: auto; }
-            .footer-left, .footer-right { position: static; text-align: center; align-items: center; }
-            .footer-links { gap: 20px; flex-wrap: wrap; justify-content: center; }
-            .item-header { flex-direction: column; align-items: flex-start; }
-            .item-header span:last-child { font-size: 0.8rem; margin-top: 4px; }
-        }
-    </style>
+  @media (max-width: 760px) {
+    .wrap { padding: 0 20px; }
+    .nav-links a { display: none; }
+    .hero { grid-template-columns: 1fr; gap: 28px; padding: 28px 0 40px; }
+    .portrait { width: 112px; height: 132px; order: -1; }
+    .lede { font-size: 17px; }
+    section { grid-template-columns: 1fr; gap: 20px; padding: 40px 0; }
+    .item { grid-template-columns: 1fr; }
+    .item .when { text-align: left; }
+    .skill-row { grid-template-columns: 1fr; gap: 8px; }
+    .projects { grid-template-columns: 1fr; }
+    .certs li { grid-template-columns: 1fr; }
+    .certs .when { grid-row: auto; grid-column: auto; text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  @media print {
+    body { background: #fff; }
+    .nav-links, .langs, .actions, .term-backdrop { display: none !important; }
+    section, .hero { break-inside: avoid; }
+  }
+</style>
 </head>
 <body>
+<div class="wrap">
 
-    <input type="radio" name="lang" id="en" checked>
-    <input type="radio" name="lang" id="nl">
-    <input type="radio" name="lang" id="hu">
-
-    <div class="bg-layer"></div>
-
-    <div class="bento-container">
-        <div class="tile">
-            <div class="lang-switch">
-                <label for="en" class="lang-btn">EN</label>
-                <label for="nl" class="lang-btn">NL</label>
-                <label for="hu" class="lang-btn">HU</label>
-            </div>
-            
-            <div class="sidebar-header">
-                <h1>LEVENTE<br>GROZLY</h1>
-                <img src="me.jpg" alt="Levente Grozly" class="profile-img">
-            </div>
-
-            <div class="about-me-box">
-                <p class="lang-en">I’m an enthusiastic 22-year-old with a passion for technology and social interaction. I completed my MBO4 in Expert IT Systems and Devices at Alfa College and am now pursuing HBO ICT. I enjoy exploring new things and repairing old tech.</p>
-                <p class="lang-nl">Ik ben een enthousiaste 22-jarige met een passie voor technologie en sociale interactie. Ik heb mijn mbo4 opleiding Expert IT Systems and Devices afgerond bij Alfa College en volg nu HBO ICT. Ik ontdek graag nieuwe dingen en repareer oude technologie.</p>
-                <p class="lang-hu">Egy lelkes, 22 éves fiatal vagyok, aki szenvedélyesen érdeklődik a technológia és a társas kapcsolatok iránt. Az Alfa College-ban elvégeztem az Expert IT Systems and Devices (MBO4) képzést, jelenleg pedig HBO ICT-t tanulok. Szeretek új dolgokat felfedezni és régi technológiát javítani</p>
-            </div>
-
-            <div class="tech-label">CORE SKILLS</div>
-            <div class="tech-tags">
-                <span class="tech-tag">Linux Server</span> <span class="tech-tag">Ansible</span>
-                <span class="tech-tag">YAML</span> <span class="tech-tag">Fortinet</span>
-                <span class="tech-tag">PostgreSQL</span> <span class="tech-tag">MySQL</span>
-                <span class="tech-tag">MariaDB</span> <span class="tech-tag">Cisco</span>
-                <span class="tech-tag">Switches</span> <span class="tech-tag">Firewalls</span>
-                <span class="tech-tag">Windows Server Core</span> <span class="tech-tag">AD/ADDS</span>
-            </div>
-
-            <div class="spacer-line"></div>
-
-            <div class="tech-label">SOFT SKILLS</div>
-            <div class="tech-tags">
-                <span class="tech-tag"><span class="lang-en">Problem-solving</span><span class="lang-nl">Probleemoplossend</span><span class="lang-hu">Problémamegoldás</span></span>
-                <span class="tech-tag"><span class="lang-en">Fast Learner</span><span class="lang-nl">Leert snel</span><span class="lang-hu">Gyors tanulás</span></span>
-                <span class="tech-tag"><span class="lang-en">Teamwork</span><span class="lang-nl">Samenwerking</span><span class="lang-hu">Csapatmunka</span></span>
-                <span class="tech-tag"><span class="lang-en">Adaptability</span><span class="lang-nl">Aanpassingsvermogen</span><span class="lang-hu">Alkalmazkodóképesség</span></span>
-            </div>
-        </div>
-
-        <div class="tile">
-            <input type="radio" name="tabs" id="tab-edu" checked>
-            <input type="radio" name="tabs" id="tab-exp">
-            <input type="radio" name="tabs" id="tab-proj">
-            <input type="radio" name="tabs" id="tab-cert">
-
-            <div class="tab-triggers">
-                <label for="tab-edu" class="tab-label"><span class="lang-en">Education</span><span class="lang-nl">Opleiding</span><span class="lang-hu">Tanulmányok</span></label>
-                <label for="tab-exp" class="tab-label"><span class="lang-en">Experience</span><span class="lang-nl">Ervaring</span><span class="lang-hu">Tapasztalat</span></label>
-                <label for="tab-proj" class="tab-label"><span class="lang-en">Projects</span><span class="lang-nl">Projecten</span><span class="lang-hu">Projektek</span></label>
-                <label for="tab-cert" class="tab-label"><span class="lang-en">Certificates</span><span class="lang-nl">Certificaten</span><span class="lang-hu">Oklevelek</span></label>
-            </div>
-
-            <div class="tab-content content-edu">
-                <div class="item-card">
-                    <input type="checkbox" id="edu1"><label for="edu1" class="item-header"><span><strong class="glow-text">HBO ICT</strong><span class="sep">|</span>Hanze University</span><span style="color:var(--accent)">2025 — Dropped out</span></label>
-                    <div class="item-body">
-                        <p class="lang-en">Focusing on Software Engineering and System Design.</p>
-                        <p class="lang-nl">Focus op Software Engineering en Systeemontwerp.</p>
-                        <p class="lang-hu">Szoftverfejlesztés és rendszermenedzsment fókusz.</p>
-                    </div>
-                </div>
-                <div class="item-card">
-                    <input type="checkbox" id="edu2"><label for="edu2" class="item-header"><span><strong class="glow-text">Expert IT Systems & Devices</strong><span class="sep">|</span>Alfa-college</span><span style="color:var(--accent)">2021 — 2024</span></label>
-                    <div class="item-body">
-                        <p class="lang-en">Specialized in network infrastructure and server management.</p>
-                        <p class="lang-nl">Gespecialiseerd in netwerkinfrastructuur en serverbeheer.</p>
-                        <p class="lang-hu">Hálózati infrastruktúra és szerverkezelés specializáció.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="tab-content content-exp">
-                <div class="item-card">
-                    <input type="checkbox" id="e1"><label for="e1" class="item-header"><span><strong class="glow-text">Scaffolder</strong><span class="sep">|</span>SI-Europe</span><span style="color:var(--accent)">2024 - 2025</span></label>
-                    <div class="item-body">
-                        <p class="lang-en">Experience in scaffolding, including assembly, dismantling, and maintenance, with a strong focus on safety and efficiency.</p>
-                        <p class="lang-nl">Ervaring met steigerbouw, inclusief opbouw, afbraak en onderhoud van steigers, met aandacht voor veiligheid en efficiëntie.</p>
-                        <p class="lang-hu">Tapasztalat állványozás terén, beleértve az állványok felállítását, bontását és karbantartását, kiemelt figyelemmel a biztonságra és hatékonyságra.</p>
-                    </div>
-                </div>
-                <div class="item-card">
-                    <input type="checkbox" id="e2"><label for="e2" class="item-header"><span><strong class="glow-text">IT Support</strong><span class="sep">|</span>Robin Good</span><span style="color:var(--accent)">2024</span></label>
-                    <div class="item-body">
-                        <p class="lang-en">IT Support Specialist at Robingood, responsible for providing both remote and onsite assistance, troubleshooting technical issues, and guiding users with devices and software. Additionally, experience in logistics and shipping, including organizing and managing the warehouse to ensure an efficient workflow.</p>
-                        <p class="lang-nl">IT-supportmedewerker bij Robingood, verantwoordelijk voor het bieden van zowel remote als onsite ondersteuning, oplossen van technische problemen en begeleiden van gebruikers bij het gebruik van apparaten en software. Daarnaast ervaring met logistiek en verzending, inclusief het organiseren en beheren van het magazijn om een efficiënte workflow te waarborgen</p>
-                        <p class="lang-hu">IT-támogatási munkatárs a Robingoodnál, felelős mind távoli, mind helyszíni segítségnyújtásért, technikai problémák megoldásáért és a felhasználók segítéséért az eszközök és szoftverek használatában. Emellett tapasztalat a logisztika és szállítás terén, beleértve a raktár szervezését és kezelését a hatékony munkafolyamat biztosítása érdekében.</p>
-                    </div>
-                </div>
-                <div class="item-card">
-                    <input type="checkbox" id="e3"><label for="e3" class="item-header"><span><strong class="glow-text">All-around Employee</strong><span class="sep">|</span>Lidl</span><span style="color:var(--accent)">2020 - 2022</span></label>
-                    <div class="item-body">
-                        <p class="lang-en">Allround employee at Lidl, responsible for customer service, stocking shelves, cashier duties, and supporting the team with daily operations.</p>
-                        <p class="lang-nl">Allround medewerker bij Lidl, verantwoordelijk voor klantenservice, vakkenvullen, kassawerk en het ondersteunen van het team bij dagelijkse werkzaamheden.</p>
-                        <p class="lang-hu">Lidl több területen dolgozó munkatárs, aki ügyfélszolgálattal, áruk feltöltésével, pénztári feladatokkal és a csapat napi munkájának támogatásával foglalkozik.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="tab-content content-proj">
-                <div class="item-card">
-                    <input type="checkbox" id="p1"><label for="p1" class="item-header"><span><strong class="glow-text">Internet of Things:</strong> HVAC Automation</span></label>
-                    <div class="item-body">
-                        <p class="lang-en">IoT device project for HVAC automation at De Spot in Groningen, including design, installation, and programming of smart systems for efficient climate control.</p>
-                        <p class="lang-nl">Project gericht op IoT-apparaten voor HVAC-automatisering bij De Spot in Groningen, inclusief ontwerp, installatie en programmering van slimme systemen voor efficiënte klimaatregeling.</p>
-                        <p class="lang-hu">IoT-eszköz alapú HVAC-automatizálási projekt a groningeni De Spotnál, amely magában foglalja az intelligens rendszerek tervezését, telepítését és programozását a hatékony klímaszabályozás érdekében.</p>
-                    </div>
-                </div>
-                <div class="item-card">
-                    <input type="checkbox" id="p2"><label for="p2" class="item-header"><span><strong class="glow-text">Cybersecurity:</strong> Honeypot Project</span></label>
-                    <div class="item-body">
-                        <p class="lang-en">Honeypot project set up in my homelab to test network security and vulnerabilities, including monitoring and analyzing incoming attacks.</p>
-                        <p class="lang-nl">Honeypot-project opgezet in mijn homelab om netwerkbeveiliging en kwetsbaarheden te testen, inclusief monitoring en analyse van binnenkomende aanvallen.</p>
-                        <p class="lang-hu">Honeypot-projektet hoztam létre a saját homelabomban a hálózati biztonság és sebezhetőségek tesztelésére, beleértve a beérkező támadások figyelését és elemzését.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="tab-content content-cert">
-                <div class="item-card">
-                    <input type="checkbox" id="c1"><label for="c1" class="item-header"><span><strong class="glow-text">Ethical Hacker</strong><span class="sep">|</span>Cisco</span><span style="color:var(--accent)">Jan 2025</span></label>
-                    <div class="item-body">
-                        <p class="lang-en">Certified threat assessment and ethical hacking.</p>
-                        <p class="lang-nl">Gecertificeerde dreigingsbeoordeling en ethisch hacken.</p>
-                        <p class="lang-hu">Minősített fenyegetéselemzés és etikus hacking.</p>
-                    </div>
-                </div>
-                <div class="item-card">
-                    <input type="checkbox" id="c2"><label for="c2" class="item-header"><span><strong class="glow-text">Intro to Cybersecurity</strong><span class="sep">|</span>Cisco</span><span style="color:var(--accent)">Jan 2025</span></label>
-                    <div class="item-body">
-                        <p class="lang-en">Privacy, network vulnerabilities, and threat detection.</p>
-                        <p class="lang-nl">Privacy en dreigingsdetectie.</p>
-                        <p class="lang-hu">Adatvédelem és fenyegetésészlelés.</p>
-                    </div>
-                </div>
-                <div class="item-card">
-                    <input type="checkbox" id="c3"><label for="c3" class="item-header"><span><strong class="glow-text">VCA vol</strong><span class="sep">|</span>Koninklijke PBNA</span><span style="color:var(--accent)">2024 - 2034</span></label>
-                    <div class="item-body">
-                        <p class="lang-en">Safety for Operational Supervisors.</p>
-                        <p class="lang-nl">Veiligheid voor Operationeel Leidinggevenden.</p>
-                        <p class="lang-hu">Biztonságtechnika operatív vezetőknek.</p>
-                    </div>
-                </div>
-                <div class="item-card">
-                    <input type="checkbox" id="c4"><label for="c4" class="item-header"><span><strong class="glow-text">Networking Essentials</strong><span class="sep">|</span>Cisco</span><span style="color:var(--accent)">Jul 2022</span></label>
-                    <div class="item-body">
-                        <p class="lang-en">Foundations of network architecture.</p>
-                        <p class="lang-nl">Basisprincipes van netwerkarchitectuur.</p>
-                        <p class="lang-hu">A hálózati architektúra alapjai.</p>
-                    </div>
-                </div>
-                <div class="item-card">
-                    <input type="checkbox" id="c5"><label for="c5" class="item-header"><span><strong class="glow-text">Fortinet Security Essentials 1 & 2</strong><span class="sep">|</span>Fortinet</span></label>
-                    <div class="item-body">
-                        <p class="lang-en">Network security protocols and technical essentials.</p>
-                        <p class="lang-nl">Netwerkbeveiligingsprotocollen.</p>
-                        <p class="lang-hu">Hálózati biztonsági protokollok.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="tile footer">
-            <div class="footer-left">
-                <div class="loc-tag"><strong>Groningen</strong>, NL</div>
-                <div class="credit-tag" style="opacity: 0.5; font-size: 0.7rem;">Levente Grozly</div>
-            </div>
-            <div class="footer-links">
-                <a href="https://www.linkedin.com/in/levente-grozly-25779a267/" target="_blank">LINKEDIN</a>
-                <a href="https://github.com/Stardust-Ninja" target="_blank">GITHUB</a>
-                <a href="mailto:grozlylevi@gmail.com">GMAIL</a>
-            </div>
-            <div class="footer-right">
-                <div class="status-indicator">
-                    <div class="dot"></div>
-                    <div class="status-text-wrapper">
-                        <span class="default-text lang-en">Available for Internship</span>
-                        <span class="default-text lang-nl">Beschikbaar voor Stage</span>
-                        <span class="default-text lang-hu">Gyakorlatra elérhető</span>
-                        <span class="hover-text">levi@homelab$</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+  <nav class="nav" aria-label="Main">
+    <a class="mark" href="#top">Levente Grozly</a>
+    <div class="nav-links">
+      <a href="#experience" data-i18n="n_exp">Experience</a>
+      <a href="#skills" data-i18n="n_skills">Skills</a>
+      <a href="#contact" data-i18n="n_contact">Contact</a>
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="nl" aria-pressed="false">NL</button>
+        <button type="button" data-lang="hu" aria-pressed="false">HU</button>
+      </div>
     </div>
+  </nav>
+
+  <main id="top">
+    <header class="hero">
+      <div>
+        <p class="eyebrow" data-i18n="role">Junior System Administrator</p>
+        <h1>Levente Grozly</h1>
+        <p class="lede" data-i18n="lede">I keep servers, networks and users running smoothly. I work with Windows and Linux servers, Active Directory and Microsoft 365, Cisco and Fortinet networks, and Proxmox and VMware, with Ansible for automation and a homelab where I test everything first.</p>
+        <div class="meta">
+          <span class="plain">Groningen, NL</span>
+          <span class="plain">English · Nederlands · Magyar</span>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="https://www.linkedin.com/in/levente-grozly-25779a267/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span data-i18n="b_li">Connect on LinkedIn</span></a>
+          <a class="btn" href="https://github.com/sajtos-tejfolos-langos" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <img class="portrait" src="me.jpg" alt="Portrait of Levente Grozly" width="200" height="240">
+    </header>
+
+    <section id="about" aria-labelledby="h-about">
+      <h2 id="h-about" data-i18n="h_about">About</h2>
+      <div>
+        <p data-i18n="about">I'm 22, based in Groningen, and I've worked in IT since 2021. I completed MBO 4 Expert IT Systems and Devices at Alfa-college and studied HBO ICT at Hanze University. Alongside my work I run a homelab, where I build and break things to learn, from a honeypot that logs real attacks to automated server setups. I'm a fast learner who enjoys solving problems and working with people.</p>
+      </div>
+    </section>
+
+    <section id="experience" aria-labelledby="h-exp">
+      <h2 id="h-exp" data-i18n="h_exp">Experience</h2>
+      <div>
+        <div class="item">
+          <div><h3><span data-i18n="role">Junior System Administrator</span><span class="current" data-i18n="current">Current</span></h3></div>
+          <div class="when" data-i18n="present">Present</div>
+          <ul>
+            <li data-i18n="now1">Handle helpdesk tickets and day-to-day user support: accounts, passwords, workstations and peripherals.</li>
+            <li data-i18n="now2">Manage Windows and Linux servers, including patching, backups and monitoring.</li>
+            <li data-i18n="now3">Maintain the network: switches, firewalls and Wi-Fi.</li>
+            <li data-i18n="now4">Administer Microsoft 365 and Entra ID: users, licenses, mailboxes, Teams and Intune.</li>
+            <li data-i18n="now5">Manage Active Directory, Group Policy, DNS and DHCP.</li>
+          </ul>
+        </div>
+        <div class="item">
+          <div><h3 data-i18n="t_scaf">Scaffolder</h3><div class="org">SI-Europe</div></div>
+          <div class="when">2024 – 2025</div>
+          <ul>
+            <li data-i18n="scaf1">Assembled, dismantled and maintained scaffolding.</li>
+            <li data-i18n="scaf2">Worked to VCA safety standards, with a strong focus on safety and efficiency.</li>
+            <li data-i18n="scaf3">Worked closely as part of a crew.</li>
+          </ul>
+        </div>
+        <div class="item">
+          <div><h3 data-i18n="t_rg">IT Support Specialist</h3><div class="org">Robin Good</div></div>
+          <div class="when">2024</div>
+          <ul>
+            <li data-i18n="rg1">Provided remote and on-site support to users with hardware, software and devices.</li>
+            <li data-i18n="rg2">Diagnosed and resolved technical issues.</li>
+            <li data-i18n="rg3">Guided users through their devices and software.</li>
+            <li data-i18n="rg4">Organized logistics, shipping and the warehouse to keep the workflow efficient.</li>
+          </ul>
+        </div>
+        <div class="item">
+          <div><h3 data-i18n="t_lidl">All-round Employee</h3><div class="org">Lidl</div></div>
+          <div class="when">2020 – 2022</div>
+          <ul>
+            <li data-i18n="lidl1">Customer service and cashier duties.</li>
+            <li data-i18n="lidl2">Stocking, shelf management and keeping the store organized.</li>
+            <li data-i18n="lidl3">Supported the team in daily operations and covered different roles where needed.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="h-skills">
+      <h2 id="h-skills" data-i18n="h_skills">Skills</h2>
+      <div class="skills">
+        <div class="skill-row"><h3 data-i18n="g_sys">Systems</h3><div class="chips"><span class="chip">Linux Server</span><span class="chip">Windows Server / Server Core</span><span class="chip">Active Directory / AD DS</span><span class="chip">Group Policy</span><span class="chip">DNS / DHCP</span></div></div>
+        <div class="skill-row"><h3>Microsoft 365</h3><div class="chips"><span class="chip">Microsoft 365 admin</span><span class="chip">Entra ID</span><span class="chip">Exchange Online</span><span class="chip">Teams</span><span class="chip">Intune</span></div></div>
+        <div class="skill-row"><h3 data-i18n="g_virt">Virtualization</h3><div class="chips"><span class="chip">Proxmox VE</span><span class="chip">VMware ESXi</span><span class="chip">Docker</span></div></div>
+        <div class="skill-row"><h3 data-i18n="g_net">Networking</h3><div class="chips"><span class="chip">Cisco</span><span class="chip" data-i18n="switches">Switching</span><span class="chip" data-i18n="vlans">VLANs &amp; subnetting</span><span class="chip">Wi-Fi</span><span class="chip">Wireshark</span></div></div>
+        <div class="skill-row"><h3 data-i18n="g_sec">Security</h3><div class="chips"><span class="chip">Fortinet</span><span class="chip">pfSense / OPNsense</span><span class="chip" data-i18n="firewalls">Firewalls</span><span class="chip" data-i18n="honeypots">Honeypots &amp; attack analysis</span><span class="chip" data-i18n="ethhack">Ethical hacking</span></div></div>
+        <div class="skill-row"><h3 data-i18n="g_auto">Automation</h3><div class="chips"><span class="chip">Ansible</span><span class="chip">YAML</span></div></div>
+        <div class="skill-row"><h3 data-i18n="g_db">Databases</h3><div class="chips"><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">MariaDB</span></div></div>
+        <div class="skill-row"><h3 data-i18n="g_ops">Operations</h3><div class="chips"><span class="chip" data-i18n="ops1">Helpdesk &amp; user support</span><span class="chip" data-i18n="ops2">Patching &amp; backups</span><span class="chip" data-i18n="ops3">Monitoring</span><span class="chip" data-i18n="ops4">Hardware repair</span></div></div>
+        <div class="skill-row"><h3 data-i18n="g_soft">Personal</h3><div class="chips"><span class="chip" data-i18n="ss1">Problem-solving</span><span class="chip" data-i18n="ss2">Fast learner</span><span class="chip" data-i18n="ss3">Teamwork</span><span class="chip" data-i18n="ss4">Adaptability</span></div></div>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="h-proj">
+      <h2 id="h-proj" data-i18n="h_proj">Projects</h2>
+      <div class="projects">
+        <article class="card wide">
+          <div class="kind">Infrastructure</div>
+          <h3 data-i18n="p0_t">Homelab</h3>
+          <p data-i18n="p0_d">My own lab for learning and testing before anything touches production. It runs Proxmox VE and VMware ESXi hosts with Docker containers, a pfSense/OPNsense firewall and a VLAN-segmented network. I use Ansible to automate server setups.</p>
+        </article>
+        <article class="card">
+          <div class="kind">Internet of Things</div>
+          <h3 data-i18n="p1_t">HVAC automation at De Spot</h3>
+          <p data-i18n="p1_d">Designed, installed and programmed smart IoT systems for efficient climate control at De Spot in Groningen.</p>
+        </article>
+        <article class="card">
+          <div class="kind">Cybersecurity</div>
+          <h3 data-i18n="p2_t">Homelab honeypot</h3>
+          <p data-i18n="p2_d">Built a honeypot to test network security and vulnerabilities, monitoring and analyzing real incoming attacks.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="education" aria-labelledby="h-edu">
+      <h2 id="h-edu" data-i18n="h_edu">Education</h2>
+      <div>
+        <div class="item">
+          <div><h3>HBO ICT</h3><div class="org">Hanze University of Applied Sciences</div></div>
+          <div class="when">2025</div>
+          <p data-i18n="d_hanze">Software Engineering and System Design. Not completed.</p>
+        </div>
+        <div class="item">
+          <div><h3>Expert IT Systems &amp; Devices (MBO 4)</h3><div class="org">Alfa-college</div></div>
+          <div class="when">2021 – 2024</div>
+          <p data-i18n="d_alfa">Specialized in network infrastructure and server management. Earned Cisco Networking Essentials during the program.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="certificates" aria-labelledby="h-cert">
+      <h2 id="h-cert" data-i18n="h_cert">Certificates</h2>
+      <ul class="certs">
+        <li><b>Ethical Hacker</b><span class="iss">Cisco</span><span class="when">Jan 2025</span></li>
+        <li><b>Introduction to Cybersecurity</b><span class="iss">Cisco</span><span class="when">Jan 2025</span></li>
+        <li><b>VCA VOL</b><span class="iss">Koninklijke PBNA</span><span class="when" data-i18n="vca">2024 · valid until 2034</span></li>
+        <li><b>Networking Essentials</b><span class="iss">Cisco</span><span class="when">Jul 2022</span></li>
+        <li><b>Fortinet Security Essentials 1 &amp; 2</b><span class="iss">Fortinet</span><span class="when"></span></li>
+      </ul>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="h-contact">
+      <h2 id="h-contact" data-i18n="h_contact">Contact</h2>
+      <div>
+        <p data-i18n="contact">Looking for someone to help run your infrastructure, or want to talk shop? The best way to reach me is a message on LinkedIn.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://www.linkedin.com/in/levente-grozly-25779a267/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span data-i18n="b_li2">Message me on LinkedIn</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year">2026</span> Levente Grozly</span>
+    <span>leventegrozly.nl</span>
+  </footer>
+</div>
+
+<!-- Hidden terminal: press ~ or enter the Konami code -->
+<div class="term-backdrop" id="term" role="dialog" aria-modal="true" aria-label="Terminal">
+  <div class="term">
+    <div class="term-bar"><i style="background:#f85149"></i><i style="background:#d29922"></i><i style="background:#3fb950"></i><span>levi@homelab: ~</span><button type="button" id="term-x" aria-label="Close terminal">esc ✕</button></div>
+    <div class="term-out" id="term-out" aria-live="polite"></div>
+    <form class="term-in" id="term-form" autocomplete="off"><label for="term-cmd">levi@homelab:~$</label><input id="term-cmd" spellcheck="false" autocapitalize="off"></form>
+  </div>
+</div>
+
+<script>
+/* ---------- i18n ---------- */
+const T = {
+  nl: {
+    n_exp: "Ervaring", n_skills: "Vaardigheden", n_contact: "Contact",
+    role: "Junior Systeembeheerder",
+    lede: "Ik zorg dat servers, netwerken en gebruikers soepel blijven draaien. Mijn achtergrond ligt in Linux en Windows Server, Active Directory, Cisco- en Fortinet-netwerken, met Ansible voor automatisering en een homelab waarin ik alles eerst test.",
+    b_li: "Connect op LinkedIn", b_li2: "Stuur me een bericht op LinkedIn",
+    h_about: "Over mij",
+    about: "Ik ben 22, woon in Groningen en werk sinds 2021 in de IT. Ik heb mbo 4 Expert IT Systems and Devices afgerond bij Alfa-college en HBO ICT gestudeerd aan de Hanzehogeschool. Naast mijn werk draai ik een homelab waarin ik dingen bouw en kapotmaak om te leren, van een honeypot die echte aanvallen logt tot geautomatiseerde serverinstallaties. Ik leer snel, los graag problemen op en werk graag met mensen.",
+    h_exp: "Ervaring", current: "Huidig", present: "Heden",
+    d_now: "Dagelijks beheer van servers, netwerken en gebruikersaccounts.",
+    t_scaf: "Steigerbouwer", d_scaf: "Opbouwen, afbreken en onderhouden van steigers, met veel aandacht voor veiligheid en efficiëntie.",
+    t_rg: "IT-supportmedewerker", d_rg: "Ondersteuning op afstand en op locatie, technische problemen oplossen en gebruikers helpen met apparaten en software. Daarnaast verantwoordelijk voor logistiek, verzending en het magazijn.",
+    t_lidl: "Allround medewerker", d_lidl: "Klantenservice, vakkenvullen, kassawerk en het team ondersteunen bij de dagelijkse werkzaamheden.",
+    h_skills: "Vaardigheden", g_sys: "Systemen", g_net: "Netwerken & beveiliging", g_auto: "Automatisering", g_db: "Databases", g_soft: "Persoonlijk",
+    switches: "Switching", firewalls: "Firewalls", ss1: "Probleemoplossend", ss2: "Leert snel", ss3: "Samenwerken", ss4: "Aanpassingsvermogen",
+    h_proj: "Projecten",
+    p1_t: "HVAC-automatisering bij De Spot", p1_d: "Ontwerp, installatie en programmering van slimme IoT-systemen voor efficiënte klimaatregeling bij De Spot in Groningen.",
+    p2_t: "Honeypot in mijn homelab", p2_d: "Een honeypot gebouwd om netwerkbeveiliging en kwetsbaarheden te testen, met monitoring en analyse van echte binnenkomende aanvallen.",
+    h_edu: "Opleiding", d_hanze: "Software Engineering en Systeemontwerp. Niet afgerond.", d_alfa: "Gespecialiseerd in netwerkinfrastructuur en serverbeheer.",
+    h_cert: "Certificaten", vca: "2024 · geldig tot 2034",
+    h_contact: "Contact", contact: "Zoek je iemand die je infrastructuur mee helpt beheren, of wil je gewoon over IT praten? Stuur me het liefst een bericht op LinkedIn."
+  },
+  hu: {
+    n_exp: "Tapasztalat", n_skills: "Készségek", n_contact: "Kapcsolat",
+    role: "Junior rendszergazda",
+    lede: "Gondoskodom róla, hogy a szerverek, a hálózatok és a felhasználók zavartalanul működjenek. Linux és Windows Server, Active Directory, Cisco és Fortinet hálózatok terén van tapasztalatom, az automatizáláshoz Ansible-t használok, és mindent előbb a saját homelabomban tesztelek.",
+    b_li: "Kapcsolódj a LinkedInen", b_li2: "Írj nekem LinkedInen",
+    h_about: "Rólam",
+    about: "22 éves vagyok, Groningenben élek, és 2021 óta dolgozom az IT területén. Az Alfa-college-ban elvégeztem az Expert IT Systems and Devices (MBO 4) képzést, majd HBO ICT-t tanultam a Hanze egyetemen. A munkám mellett homelabot üzemeltetek, ahol tanulás céljából építek és rontok el dolgokat, a valódi támadásokat naplózó honeypottól az automatizált szervertelepítésekig. Gyorsan tanulok, szeretek problémákat megoldani és emberekkel dolgozni.",
+    h_exp: "Tapasztalat", current: "Jelenlegi", present: "Jelenleg",
+    d_now: "Szerverek, hálózatok és felhasználói fiókok napi szintű üzemeltetése.",
+    t_scaf: "Állványozó", d_scaf: "Állványok felállítása, bontása és karbantartása, kiemelt figyelemmel a biztonságra és a hatékonyságra.",
+    t_rg: "IT-támogatási munkatárs", d_rg: "Távoli és helyszíni támogatás, technikai hibák elhárítása, a felhasználók segítése eszközökkel és szoftverekkel. Emellett a logisztika, a szállítás és a raktár kezelése.",
+    t_lidl: "Többfunkciós munkatárs", d_lidl: "Ügyfélszolgálat, árufeltöltés, pénztári feladatok és a csapat napi munkájának támogatása.",
+    h_skills: "Készségek", g_sys: "Rendszerek", g_net: "Hálózat és biztonság", g_auto: "Automatizálás", g_db: "Adatbázisok", g_soft: "Személyes",
+    switches: "Switching", firewalls: "Tűzfalak", ss1: "Problémamegoldás", ss2: "Gyors tanulás", ss3: "Csapatmunka", ss4: "Alkalmazkodóképesség",
+    h_proj: "Projektek",
+    p1_t: "HVAC-automatizálás a De Spotnál", p1_d: "Intelligens IoT-rendszerek tervezése, telepítése és programozása a hatékony klímaszabályozásért a groningeni De Spotnál.",
+    p2_t: "Honeypot a homelabomban", p2_d: "Honeypotot építettem a hálózati biztonság és a sebezhetőségek tesztelésére, a valódi beérkező támadások figyelésével és elemzésével.",
+    h_edu: "Tanulmányok", d_hanze: "Szoftverfejlesztés és rendszertervezés. Nem fejeztem be.", d_alfa: "Hálózati infrastruktúra és szerverkezelés specializáció.",
+    h_cert: "Oklevelek", vca: "2024 · 2034-ig érvényes",
+    h_contact: "Kapcsolat", contact: "Olyan embert keresel, aki segít üzemeltetni az infrastruktúrádat, vagy csak beszélgetnél az IT-ról? A legjobban LinkedInen érsz el."
+  }
+};
+Object.assign(T.nl, {
+  lede: "Ik zorg dat servers, netwerken en gebruikers soepel blijven draaien. Ik werk met Windows- en Linux-servers, Active Directory en Microsoft 365, Cisco- en Fortinet-netwerken en Proxmox en VMware, met Ansible voor automatisering en een homelab waarin ik alles eerst test.",
+  now1: "Helpdesktickets en dagelijkse gebruikersondersteuning: accounts, wachtwoorden, werkplekken en randapparatuur.",
+  now2: "Beheer van Windows- en Linux-servers, inclusief patching, back-ups en monitoring.",
+  now3: "Onderhoud van het netwerk: switches, firewalls en wifi.",
+  now4: "Beheer van Microsoft 365 en Entra ID: gebruikers, licenties, mailboxen, Teams en Intune.",
+  now5: "Beheer van Active Directory, Group Policy, DNS en DHCP.",
+  scaf1: "Opbouwen, afbreken en onderhouden van steigers.",
+  scaf2: "Werken volgens VCA-veiligheidsnormen, met veel aandacht voor veiligheid en efficiëntie.",
+  scaf3: "Nauw samenwerken als onderdeel van een ploeg.",
+  rg1: "Ondersteuning op afstand en op locatie voor gebruikers met hardware, software en apparaten.",
+  rg2: "Technische problemen analyseren en oplossen.",
+  rg3: "Gebruikers begeleiden bij hun apparaten en software.",
+  rg4: "Logistiek, verzending en het magazijn georganiseerd voor een efficiënte workflow.",
+  lidl1: "Klantenservice en kassawerk.",
+  lidl2: "Vakkenvullen, schapbeheer en de winkel netjes houden.",
+  lidl3: "Het team ondersteunen bij de dagelijkse werkzaamheden en waar nodig verschillende taken oppakken.",
+  g_virt: "Virtualisatie", g_net: "Netwerken", g_sec: "Beveiliging", g_ops: "Beheer",
+  vlans: "VLAN's & subnetting", honeypots: "Honeypots & aanvalsanalyse", ethhack: "Ethisch hacken",
+  ops1: "Helpdesk & gebruikersondersteuning", ops2: "Patching & back-ups", ops3: "Monitoring", ops4: "Hardwarereparatie",
+  p0_t: "Homelab",
+  p0_d: "Mijn eigen lab om te leren en te testen voordat iets in productie gaat. Het draait op Proxmox VE- en VMware ESXi-hosts met Docker-containers, een pfSense/OPNsense-firewall en een netwerk dat met VLAN's is opgedeeld. Met Ansible automatiseer ik serverinstallaties.",
+  d_alfa: "Gespecialiseerd in netwerkinfrastructuur en serverbeheer. Tijdens de opleiding Cisco Networking Essentials behaald."
+});
+Object.assign(T.hu, {
+  lede: "Gondoskodom róla, hogy a szerverek, a hálózatok és a felhasználók zavartalanul működjenek. Windows és Linux szerverekkel, Active Directoryval és Microsoft 365-tel, Cisco és Fortinet hálózatokkal, valamint Proxmoxszal és VMware-rel dolgozom. Az automatizáláshoz Ansible-t használok, és mindent előbb a homelabomban tesztelek.",
+  now1: "Helpdesk-jegyek és napi felhasználói támogatás: fiókok, jelszavak, munkaállomások és perifériák.",
+  now2: "Windows és Linux szerverek üzemeltetése, beleértve a frissítéseket, a mentéseket és a monitorozást.",
+  now3: "A hálózat karbantartása: switchek, tűzfalak és Wi-Fi.",
+  now4: "Microsoft 365 és Entra ID kezelése: felhasználók, licencek, postafiókok, Teams és Intune.",
+  now5: "Active Directory, csoportházirend (Group Policy), DNS és DHCP kezelése.",
+  scaf1: "Állványok felállítása, bontása és karbantartása.",
+  scaf2: "Munkavégzés a VCA biztonsági előírásai szerint, kiemelt figyelemmel a biztonságra és a hatékonyságra.",
+  scaf3: "Szoros együttműködés egy brigád tagjaként.",
+  rg1: "Távoli és helyszíni támogatás a felhasználóknak hardverrel, szoftverrel és eszközökkel kapcsolatban.",
+  rg2: "Technikai problémák feltárása és megoldása.",
+  rg3: "A felhasználók segítése az eszközeik és szoftvereik használatában.",
+  rg4: "A logisztika, a szállítás és a raktár megszervezése a hatékony munkafolyamatért.",
+  lidl1: "Ügyfélszolgálat és pénztári feladatok.",
+  lidl2: "Árufeltöltés, polckezelés és a bolt rendben tartása.",
+  lidl3: "A csapat napi munkájának támogatása, szükség szerint különböző feladatkörökben.",
+  g_virt: "Virtualizáció", g_net: "Hálózat", g_sec: "Biztonság", g_ops: "Üzemeltetés",
+  vlans: "VLAN-ok és alhálózatok", honeypots: "Honeypotok és támadáselemzés", ethhack: "Etikus hacking",
+  ops1: "Helpdesk és felhasználói támogatás", ops2: "Frissítések és mentések", ops3: "Monitorozás", ops4: "Hardverjavítás",
+  p0_t: "Homelab",
+  p0_d: "A saját laborom, ahol tanulok és tesztelek, mielőtt bármi éles környezetbe kerülne. Proxmox VE és VMware ESXi hosztokon fut, Docker konténerekkel, pfSense/OPNsense tűzfallal és VLAN-okra bontott hálózattal. A szervertelepítéseket Ansible-lel automatizálom.",
+  d_alfa: "Hálózati infrastruktúra és szerverkezelés specializáció. A képzés alatt megszereztem a Cisco Networking Essentials oklevelet."
+});
+const nodes = [...document.querySelectorAll("[data-i18n]")];
+nodes.forEach(n => n.dataset.en = n.textContent);
+function setLang(l) {
+  nodes.forEach(n => { n.textContent = (T[l] && T[l][n.dataset.i18n]) || n.dataset.en; });
+  document.documentElement.lang = l;
+  document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  try { localStorage.setItem("lang", l); } catch (e) {}
+}
+document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+let saved = null; try { saved = localStorage.getItem("lang"); } catch (e) {}
+const guess = (navigator.language || "en").slice(0, 2);
+setLang(saved || (["nl", "hu"].includes(guess) ? guess : "en"));
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ---------- hidden terminal ---------- */
+const yrs = new Date().getFullYear() - 2021;
+const term = document.getElementById("term"), out = document.getElementById("term-out"), cmd = document.getElementById("term-cmd");
+const esc = s => s.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+const print = h => { out.insertAdjacentHTML("beforeend", h + "\n"); out.scrollTop = out.scrollHeight; };
+let booted = false, hist = [], hi = 0, lastFocus = null;
+const C = {
+  help: () => `<span class="y">commands</span>  whoami  neofetch  ls  uptime  projects  contact  sudo hire  clear  exit`,
+  whoami: () => `levente grozly <span class="d">· junior system administrator · groningen, nl</span>`,
+  neofetch: () => `<span class="g">levi</span>@<span class="g">homelab</span>
+----------------
+<span class="b">OS</span>:        Human 22.0 LTS
+<span class="b">Host</span>:      Groningen, NL
+<span class="b">Uptime</span>:    ${yrs} years in IT
+<span class="b">Shell</span>:     bash, powershell
+<span class="b">Packages</span>:  linux, windows-server, ad-ds, cisco, fortinet, ansible
+<span class="b">Languages</span>: en, nl, hu
+<span class="b">Coffee</span>:    <span class="g">████████░░</span> 80%`,
+  ls: () => `<span class="b">linux-server/</span>  <span class="b">windows-server/</span>  <span class="b">ad-ds/</span>  <span class="b">cisco/</span>  <span class="b">fortinet/</span>
+<span class="g">ansible*</span>  playbook.yml  postgresql.db  mysql.db  mariadb.db`,
+  uptime: () => `up ${yrs} years, load average: 0.42, 0.37, 0.31`,
+  projects: () => `<span class="g">●</span> hvac-automation  deployed    De Spot, Groningen
+<span class="b">●</span> honeypot         monitoring  homelab`,
+  contact: () => `linkedin  linkedin.com/in/levente-grozly-25779a267  <span class="d">(best way to reach me)</span>\ngithub    github.com/sajtos-tejfolos-langos`,
+  hire: () => `<span class="r">permission denied.</span> try <span class="y">sudo hire</span>`,
+  "sudo hire": () => { setTimeout(() => window.open("https://www.linkedin.com/in/levente-grozly-25779a267/", "_blank", "noopener"), 900); return `[sudo] password for recruiter: ********\n<span class="g">access granted.</span> opening levente's linkedin…`; },
+  sudo: () => `usage: sudo &lt;command&gt; <span class="d">(hint: sudo hire)</span>`,
+  "rm -rf /": () => `<span class="r">nice try.</span> this box is a honeypot <span class="d">— attempt logged. (not really.)</span>`,
+  "sudo rm -rf /": () => C["rm -rf /"](),
+  clear: () => { out.innerHTML = ""; return null; },
+  exit: () => { closeTerm(); return null; }
+};
+function run(raw) {
+  const c = raw.trim().replace(/\s+/g, " ");
+  print(`<span class="g">levi@homelab:~$</span> ${esc(raw)}`);
+  if (!c) return;
+  hist.push(c); hi = hist.length;
+  const f = C[c.toLowerCase()];
+  const r = f ? f() : `<span class="r">${esc(c.split(" ")[0])}: command not found.</span> type <span class="y">help</span>`;
+  if (r) print(r);
+}
+function openTerm() {
+  if (term.classList.contains("open")) return;
+  lastFocus = document.activeElement; term.classList.add("open");
+  if (!booted) { booted = true; print(`<span class="d">Last login: ${new Date().toDateString()}</span>\nyou found the shell. type <span class="y">help</span>.\n`); }
+  setTimeout(() => cmd.focus(), 30);
+}
+function closeTerm() { term.classList.remove("open"); if (lastFocus) lastFocus.focus(); }
+document.getElementById("term-form").addEventListener("submit", e => { e.preventDefault(); run(cmd.value); cmd.value = ""; });
+cmd.addEventListener("keydown", e => {
+  if (e.key === "ArrowUp" && hi > 0) { cmd.value = hist[--hi]; e.preventDefault(); }
+  if (e.key === "ArrowDown") { hi = Math.min(hist.length, hi + 1); cmd.value = hist[hi] || ""; e.preventDefault(); }
+});
+document.getElementById("term-x").addEventListener("click", closeTerm);
+term.addEventListener("click", e => { if (e.target === term) closeTerm(); });
+const konami = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"]; let kp = 0;
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && term.classList.contains("open")) return closeTerm();
+  const typing = /INPUT|TEXTAREA/.test(document.activeElement.tagName);
+  if (!typing && (e.key === "~" || e.key === "`")) { e.preventDefault(); return openTerm(); }
+  kp = e.key === konami[kp] ? kp + 1 : (e.key === konami[0] ? 1 : 0);
+  if (kp === konami.length) { kp = 0; openTerm(); }
+});
+console.log("%clevi@homelab", "color:#1f4e79;font:600 14px monospace", "\nPsst. Press ~ on the page.");
+</script>
 </body>
 </html>
