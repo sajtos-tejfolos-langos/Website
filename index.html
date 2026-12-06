@@ -306,13 +306,13 @@
   html.motion .scene { animation: sceneIn 1.4s cubic-bezier(.2,.8,.2,1) both 0.9s; }
   @keyframes sceneIn { from { opacity: 0; transform: scale(0.6) rotateX(40deg); filter: blur(12px); } }
 
-  /* twisting helix ribbon */
-  .helix-band { background: #0c1622; height: 230px; position: relative; overflow: hidden; perspective: 900px; border-top: 1px solid rgba(148,173,204,0.12); --sp: 58px; --tw: 62px; --th: 112px; --tz: 64px; }
-  .helix { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; }
-  .tile { position: absolute; width: var(--tw); height: var(--th); margin: calc(var(--th) / -2) 0 0 calc(var(--tw) / -2); border-radius: 10px; background: var(--bg); will-change: transform; backface-visibility: hidden; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.18); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; overflow: hidden; }
-  .tile::before { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255,255,255,0.35), transparent 45%); }
-  .tile span { position: relative; writing-mode: vertical-rl; transform: rotate(180deg); font: 600 11px var(--mono); color: rgba(255,255,255,0.92); letter-spacing: 0.06em; text-transform: uppercase; }
-  html:not(.motion) .helix-band { display: none; }
+  /* live network map */
+  .net-band { background: #0c1622; height: 250px; position: relative; overflow: hidden; border-top: 1px solid rgba(148,173,204,0.12); background-image: linear-gradient(rgba(148,173,204,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(148,173,204,0.05) 1px, transparent 1px); background-size: 32px 32px; }
+  .net-band canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .scene { pointer-events: none; }
+  html:not(.motion) .net-band { display: none; }
+  html.motion .cluster { animation: sway 16s ease-in-out infinite; }
+  @keyframes sway { 0%, 100% { transform: rotateX(8deg) rotateY(-20deg); } 50% { transform: rotateX(4deg) rotateY(-6deg); } }
 
   /* giant marquee */
   .mq { background: var(--bg); padding: 26px 0 18px; overflow: hidden; border-bottom: 1px solid var(--line); }
@@ -350,14 +350,13 @@
   html.motion .reveal > h2 { transition: opacity .6s, translate .7s cubic-bezier(.2,.8,.2,1); }
 
   @media (max-width: 760px) {
-    .helix-band { height: 170px; --sp: 38px; --tw: 44px; --th: 82px; --tz: 46px; }
-    .tile span { font-size: 9px; }
+    .net-band { height: 210px; }
     .motion-btn span { display: none; }
     .cluster .c-photo { width: 138px; height: 172px; }
     .scene { height: 330px; margin-top: 18px; }
     .cluster .c3:not(.c-photo) { scale: 0.78; }
   }
-  @media print { .intro, .helix-band, .mq, .motion-btn, .c-photo canvas { display: none !important; } html.motion .reveal * { opacity: 1 !important; translate: none !important; transform: none !important; } }
+  @media print { .intro, .net-band, .mq, .motion-btn, .c-photo canvas { display: none !important; } html.motion .reveal * { opacity: 1 !important; translate: none !important; transform: none !important; } }
 </style>
 <script>
 /* motion on by default; the nav toggle switches it off and remembers */
@@ -439,7 +438,7 @@ if(m!=="off")h.classList.add("motion");})();
 </div>
 </div>
 
-<div class="helix-band" aria-hidden="true"><div class="helix" id="helix"></div></div>
+<div class="net-band" aria-hidden="true"><canvas id="net"></canvas></div>
 <div class="mq" aria-hidden="true">
   <div class="mq-row" data-dir="-1"><div class="mq-in">SYSTEMS <s></s> NETWORKS <s></s> SECURITY <s></s> AUTOMATION <s></s> CLOUD <s></s> SUPPORT <s></s> </div></div>
   <div class="mq-row out" data-dir="1"><div class="mq-in">LINUX <s></s> WINDOWS SERVER <s></s> PROXMOX <s></s> CISCO <s></s> FORTINET <s></s> ANSIBLE <s></s> ENTRA ID <s></s> </div></div>
@@ -689,12 +688,10 @@ function setLang(l) {
   nodes.forEach(n => { n.textContent = (T[l] && T[l][n.dataset.i18n]) || n.dataset.en; });
   document.documentElement.lang = l;
   document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
-  try { localStorage.setItem("lang", l); } catch (e) {}
 }
-document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
-let saved = null; try { saved = localStorage.getItem("lang"); } catch (e) {}
-const guess = (navigator.language || "en").slice(0, 2);
-setLang(saved || (["nl", "hu"].includes(guess) ? guess : "en"));
+document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => { setLang(b.dataset.lang); try { localStorage.setItem("lang-pick", b.dataset.lang); } catch (e) {} }));
+let saved = null; try { saved = localStorage.getItem("lang-pick"); localStorage.removeItem("lang"); } catch (e) {}
+setLang(["en", "nl", "hu"].includes(saved) ? saved : "en");
 document.getElementById("year").textContent = new Date().getFullYear();
 
 /* ---------- hidden terminal ---------- */
@@ -797,8 +794,6 @@ console.log("%clevi@homelab", "color:#1f4e79;font:600 14px monospace", "\nPsst. 
   if (cl) { place(false); addEventListener("resize", () => place(false)); }
   if (!M()) return;
   if (cl) setInterval(() => { if (document.hidden) return; shift++; place(true); }, 3400);
-  let mx = 0, my = 0;
-  if (fine) addEventListener("pointermove", e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; });
 
   /* ---- particle photo: assemble, hold, dissolve, repeat ---- */
   const card = document.querySelector(".c-photo"), img = document.getElementById("ph-img"), cv = document.getElementById("ph-cv");
@@ -853,19 +848,71 @@ console.log("%clevi@homelab", "color:#1f4e79;font:600 14px monospace", "\nPsst. 
   }
   if (card && img) { if (img.complete && img.naturalWidth) initParticles(); else img.addEventListener("load", initParticles); }
 
-  /* ---- helix ribbon ---- */
-  const hx = document.getElementById("helix");
-  const words = ["linux","windows","ad ds","gpo","dns","m365","entra","intune","proxmox","esxi","docker","cisco","vlan","wi-fi","fortinet","pfsense","wireshark","ansible","yaml","postgres","mysql","backup","patching","monitor","helpdesk","homelab"];
-  const pal = ["linear-gradient(340deg,#1d4ed8,#5fb3ff)","linear-gradient(340deg,#0f766e,#4ade80)","linear-gradient(340deg,#7c3aed,#c084fc)","linear-gradient(340deg,#b45309,#fbbf24)","linear-gradient(340deg,#be123c,#fb7185)","linear-gradient(340deg,#0e7490,#67e8f9)"];
-  let tiles = [], sp = 58, tz = 64;
-  function buildTiles() {
-    const n = Math.max(words.length, Math.ceil(innerWidth / sp) + 2);
-    if (n === tiles.length) return;
-    hx.innerHTML = Array.from({ length: n }, (_, i) => `<div class="tile" style="--bg:${pal[i % pal.length]}"><span>${words[i % words.length]}</span></div>`).join("");
-    tiles = [...hx.children];
+  /* ---- live network map: skill nodes, links, packets routing between them ---- */
+  const nb = document.querySelector(".net-band"), nc = document.getElementById("net"), nx = nc && nc.getContext("2d");
+  const words = ["Linux","Windows Server","AD DS","Group Policy","DNS","DHCP","M365","Entra ID","Intune","Proxmox","ESXi","Docker","Cisco","VLANs","Wi-Fi","Fortinet","pfSense","Wireshark","Ansible","YAML","PostgreSQL","Backups","Patching","Monitoring","Helpdesk","Homelab"];
+  const COL = ["#5fb3ff","#4ade80","#c084fc","#fbbf24","#67e8f9","#fb7185"];
+  let NW = 0, NH = 0, nodes = [], links = [], packets = [], hover = -1, ndpr = 1;
+  function pill(text, col) { // pre-rendered once, drawn as an image every frame
+    const c = document.createElement("canvas"), g = c.getContext("2d"), f = "500 12px 'IBM Plex Mono', monospace";
+    g.font = f; const w = Math.ceil(g.measureText(text).width) + 30, h = 26;
+    c.width = w * ndpr; c.height = h * ndpr; g.scale(ndpr, ndpr);
+    g.fillStyle = "rgba(16,28,42,0.95)"; g.strokeStyle = col; g.lineWidth = 1;
+    g.beginPath(); g.roundRect(0.5, 0.5, w - 1, h - 1, 7); g.fill(); g.globalAlpha = 0.55; g.stroke(); g.globalAlpha = 1;
+    g.fillStyle = col; g.beginPath(); g.arc(11, h / 2, 3, 0, 7); g.fill();
+    g.font = f; g.fillStyle = "#dbe5ef"; g.textBaseline = "middle"; g.fillText(text, 20, h / 2 + 1);
+    c.w = w; c.h = h; return c;
+  }
+  const glow = (() => { const c = document.createElement("canvas"); c.width = c.height = 32; const g = c.getContext("2d"), r = g.createRadialGradient(16,16,0,16,16,16); r.addColorStop(0,"rgba(255,255,255,1)"); r.addColorStop(0.25,"rgba(120,200,255,0.9)"); r.addColorStop(1,"rgba(95,179,255,0)"); g.fillStyle = r; g.fillRect(0,0,32,32); return c; })();
+  function layoutNet() {
+    if (!nc) return;
+    ndpr = Math.min(2, devicePixelRatio || 1);
+    NW = nb.clientWidth; NH = nb.clientHeight; nc.width = NW * ndpr; nc.height = NH * ndpr;
+    const rowsN = NW < 700 ? 3 : 3, cols = Math.max(3, Math.floor(NW / (NW < 700 ? 130 : 175)));
+    nodes = [];
+    for (let r = 0; r < rowsN; r++) for (let c = 0; c < cols; c++) {
+      const i = nodes.length, w = words[i % words.length], col = COL[i % COL.length];
+      nodes.push({ bx: (c + 0.5 + (r % 2 ? 0.25 : -0.25) + (Math.random() - 0.5) * 0.3) * NW / cols, by: (r + 0.5) * NH / rowsN + (Math.random() - 0.5) * 18,
+        ph: Math.random() * 7, img: pill(w, col), col, ping: 0, x: 0, y: 0 });
+    }
+    nodes.forEach(n => { const m = n.img.w / 2 + 10; n.bx = Math.max(m, Math.min(NW - m, n.bx)); });
+    links = []; const seen = new Set();
+    nodes.forEach((a, i) => {
+      nodes.map((b, j) => [j, Math.hypot(a.bx - b.bx, (a.by - b.by) * 1.6)]).filter(([j]) => j !== i).sort((p, q) => p[1] - q[1]).slice(0, 3)
+        .forEach(([j]) => { const k = i < j ? i + "-" + j : j + "-" + i; if (!seen.has(k)) { seen.add(k); links.push([Math.min(i, j), Math.max(i, j)]); } });
+    });
+    nodes.forEach(n => n.adj = []); links.forEach(([i, j]) => { nodes[i].adj.push(j); nodes[j].adj.push(i); });
+    packets = Array.from({ length: Math.round(links.length * 0.45) }, () => newPacket());
+  }
+  function newPacket(from) {
+    const a = from ?? (Math.random() * nodes.length) | 0, n = nodes[a], b = n.adj[(Math.random() * n.adj.length) | 0];
+    return { a, b, t: from == null ? Math.random() : 0, sp: 0.006 + Math.random() * 0.008 };
+  }
+  if (nc) {
+    nc.addEventListener("pointermove", e => { const r = nc.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let best = -1, bd = 70; nodes.forEach((n, i) => { const d = Math.hypot(n.x - x, n.y - y); if (d < bd) { bd = d; best = i; } }); if (best !== hover && best >= 0) { nodes[best].ping = 1; nodes[best].adj.forEach(() => packets.push(Object.assign(newPacket(best), { sp: 0.03, burst: 1 }))); } hover = best; });
+    nc.addEventListener("pointerleave", () => hover = -1);
+  }
+  function drawNet(now, dt, boost) {
+    nx.setTransform(ndpr, 0, 0, ndpr, 0, 0); nx.clearRect(0, 0, NW, NH);
+    for (const n of nodes) { n.x = n.bx + Math.sin(now / 1900 + n.ph) * 6; n.y = n.by + Math.cos(now / 2300 + n.ph) * 5; }
+    nx.lineWidth = 1; nx.strokeStyle = "rgba(148,173,204,0.16)"; nx.beginPath();
+    for (const [i, j] of links) { nx.moveTo(nodes[i].x, nodes[i].y); nx.lineTo(nodes[j].x, nodes[j].y); }
+    nx.stroke();
+    if (hover >= 0) { const h = nodes[hover]; nx.strokeStyle = h.col; nx.globalAlpha = 0.6; nx.beginPath(); for (const j of h.adj) { nx.moveTo(h.x, h.y); nx.lineTo(nodes[j].x, nodes[j].y); } nx.stroke(); nx.globalAlpha = 1; }
+    for (let k = packets.length - 1; k >= 0; k--) {
+      const p = packets[k]; p.t += p.sp * dt * boost;
+      if (p.t >= 1) { const n = nodes[p.b]; n.ping = 1; if (p.burst) { packets.splice(k, 1); continue; } const nxt = newPacket(p.b); p.a = nxt.a; p.b = nxt.b; p.t = 0; }
+      const A = nodes[p.a], B = nodes[p.b], x = A.x + (B.x - A.x) * p.t, y = A.y + (B.y - A.y) * p.t;
+      nx.drawImage(glow, x - 9, y - 9, 18, 18);
+    }
+    for (const n of nodes) {
+      if (n.ping > 0) { nx.strokeStyle = n.col; nx.globalAlpha = n.ping * 0.7; nx.beginPath(); nx.arc(n.x, n.y, (1 - n.ping) * 34 + 10, 0, 7); nx.stroke(); nx.globalAlpha = 1; n.ping = Math.max(0, n.ping - 0.03 * dt); }
+      const im = n.img, s = n === nodes[hover] ? 1.1 : 1;
+      nx.drawImage(im, n.x - im.w * s / 2, n.y - im.h * s / 2, im.w * s, im.h * s);
+    }
   }
   function measure() {
-    if (hx) { const cs = getComputedStyle(hx.parentElement); sp = parseFloat(cs.getPropertyValue("--sp")) || 58; tz = parseFloat(cs.getPropertyValue("--tz")) || 64; buildTiles(); }
+    layoutNet();
     rows.forEach(r => { r.w = r.unit.offsetWidth; });
   }
 
@@ -879,12 +926,13 @@ console.log("%clevi@homelab", "color:#1f4e79;font:600 14px monospace", "\nPsst. 
   });
   measure();
   rows.forEach(r => { r.x = -r.w / 2; r.el.style.transform = `translate3d(${r.x}px,0,0)`; });
+  if (document.fonts) document.fonts.ready.then(measure);
   let rz = 0; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(measure, 150); });
 
   /* ---- only animate what is on screen ---- */
   const vis = new Map();
   const watch = el => { if (el) vis.set(el, true); };
-  const band = document.querySelector(".band"), hb = document.querySelector(".helix-band"), mq = document.querySelector(".mq");
+  const band = document.querySelector(".band"), hb = document.querySelector(".net-band"), mq = document.querySelector(".mq");
   [band, hb, mq].forEach(watch);
   if ("IntersectionObserver" in window) {
     const vo = new IntersectionObserver(es => es.forEach(e => vis.set(e.target, e.isIntersecting)));
@@ -892,7 +940,7 @@ console.log("%clevi@homelab", "color:#1f4e79;font:600 14px monospace", "\nPsst. 
   }
   const on = el => el && vis.get(el);
 
-  let lastY = scrollY, vel = 0, ang = 0, last = performance.now();
+  let lastY = scrollY, vel = 0, last = performance.now();
   addEventListener("scroll", () => { vel += (scrollY - lastY) * 0.06; lastY = scrollY; }, { passive: true });
 
   /* ---- one animation loop (time-based, so slow machines don't slow it down) ---- */
@@ -900,14 +948,9 @@ console.log("%clevi@homelab", "color:#1f4e79;font:600 14px monospace", "\nPsst. 
     const dt = Math.min(50, now - last) / 16.67; last = now;
     vel *= Math.pow(0.92, dt);
     if (on(band)) {
-      if (cl) cl.style.transform = `rotateX(${(8 - my * 18 + Math.cos(now / 3100) * 4).toFixed(2)}deg) rotateY(${(-14 + mx * 26 + Math.sin(now / 2600) * 8).toFixed(2)}deg)`;
       if (P) drawParticles(now);
     }
-    if (on(hb) && tiles.length) {
-      ang += (0.55 + Math.abs(vel) * 0.9) * dt;
-      const n2 = (tiles.length - 1) / 2;
-      for (let i = 0; i < tiles.length; i++) tiles[i].style.transform = `translate3d(${((i - n2) * sp).toFixed(1)}px,0,0) rotateX(${(ang + i * 15).toFixed(1)}deg) translateZ(${tz}px)`;
-    }
+    if (on(hb) && nodes.length) drawNet(now, dt, 1 + Math.min(4, Math.abs(vel) * 0.6));
     if (on(mq)) {
       const sk = Math.max(-12, Math.min(12, -vel * 0.8)).toFixed(2);
       for (const r of rows) {
