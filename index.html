@@ -34,7 +34,7 @@
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
   body { background: var(--bg); color: var(--body); font: 15.5px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
   a { color: var(--accent); text-underline-offset: 3px; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+  .wrap { max-width: 1480px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 64px); }
 
   /* nav */
   .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; }
@@ -307,8 +307,8 @@
   @keyframes sceneIn { from { opacity: 0; transform: scale(0.6) rotateX(40deg); filter: blur(12px); } }
 
   /* typing terminal */
-  .tband { background: #0c1622; border-top: 1px solid rgba(148,173,204,0.12); padding: 34px 24px 40px; }
-  .tw { max-width: 1016px; margin: 0 auto; background: #0a121c; border: 1px solid rgba(148,173,204,0.18); border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,0.35); overflow: hidden; }
+  .tband { background: #0c1622; border-top: 1px solid rgba(148,173,204,0.12); padding: 34px clamp(20px, 4vw, 64px) 40px; }
+  .tw { max-width: calc(1480px - 2 * clamp(20px, 4vw, 64px)); margin: 0 auto; background: #0a121c; border: 1px solid rgba(148,173,204,0.18); border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,0.35); overflow: hidden; }
   .tw-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid rgba(148,173,204,0.12); font: 500 12px var(--mono); color: #7f93a8; }
   .tw-bar i { width: 10px; height: 10px; border-radius: 50%; background: #334459; }
   .tw-bar i:nth-child(1) { background: #f87171; } .tw-bar i:nth-child(2) { background: #fbbf24; } .tw-bar i:nth-child(3) { background: #4ade80; }
@@ -368,6 +368,26 @@
     .cluster .c3:not(.c-photo) { scale: 0.78; }
   }
   @media print { .intro, .tband, .mq, .motion-btn, .c-photo canvas { display: none !important; } html.motion .reveal * { opacity: 1 !important; translate: none !important; transform: none !important; } }
+
+  /* ===================== WIDE SCREENS: use the space ===================== */
+  @media (min-width: 1200px) {
+    .band h1 { font-size: clamp(54px, 4.6vw, 76px); }
+    .band .lede { font-size: 18.5px; max-width: 60ch; }
+    .band .hero { grid-template-columns: 1fr 1.05fr; gap: 48px; padding-top: 26px; padding-bottom: 34px; }
+    .scene { height: 470px; }
+    .cluster .c-photo { width: 250px; height: 318px; }
+    .c3 { font-size: 13px; }
+    section { grid-template-columns: 200px 1fr; gap: 40px; padding: 30px 0; }
+    section > h2 { font-size: 22px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+    .grid2 .item { align-content: start; }
+    .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 48px; }
+    .certs { grid-template-columns: repeat(3, 1fr) !important; }
+    .projects { gap: 20px; }
+    #about p { font-size: 17px; max-width: 95ch; }
+    .tw-body { font-size: 14.5px; padding: 20px 26px 22px; }
+    .tw-out { grid-template-columns: 190px 1fr; }
+  }
 </style>
 <script>
 /* motion on by default; the nav toggle switches it off and remembers */
@@ -498,7 +518,7 @@ addEventListener("DOMContentLoaded", function () {
 
     <section id="experience" aria-labelledby="h-exp">
       <h2 id="h-exp" data-i18n="h_exp">Experience</h2>
-      <div>
+      <div class="grid2">
         <div class="item">
           <div><h3><span data-i18n="role">Junior System Administrator</span><span class="current" data-i18n="current">Current</span></h3></div>
           <div class="when" data-i18n="present">Present</div>
@@ -579,7 +599,7 @@ addEventListener("DOMContentLoaded", function () {
 
     <section id="education" aria-labelledby="h-edu">
       <h2 id="h-edu" data-i18n="h_edu">Education</h2>
-      <div>
+      <div class="grid2">
         <div class="item">
           <div><h3>HBO ICT</h3><div class="org">Hanze University of Applied Sciences</div></div>
           <div class="when">2025</div>
@@ -825,7 +845,7 @@ console.log("%clevi@homelab", "color:#1f4e79;font:600 14px monospace", "\nPsst. 
   const SLOTS = [[-200,-120,20,-3],[200,-128,-30,4],[196,118,40,3],[-192,126,0,-4]];
   let shift = 0;
   function place(spin) {
-    const k = Math.min(1, scene.clientWidth / 560);
+    const k = Math.min(1.3, scene.clientWidth / 560);
     cards.forEach((c, i) => {
       const [x, y, z, r] = SLOTS[(i + shift) % SLOTS.length];
       c.style.setProperty("--x", x * k + "px"); c.style.setProperty("--y", y * k + "px");
