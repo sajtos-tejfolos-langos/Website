@@ -306,11 +306,22 @@
   html.motion .scene { animation: sceneIn 1.4s cubic-bezier(.2,.8,.2,1) both 0.9s; }
   @keyframes sceneIn { from { opacity: 0; transform: scale(0.6) rotateX(40deg); filter: blur(12px); } }
 
-  /* live network map */
-  .net-band { background: #0c1622; height: 250px; position: relative; overflow: hidden; border-top: 1px solid rgba(148,173,204,0.12); background-image: linear-gradient(rgba(148,173,204,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(148,173,204,0.05) 1px, transparent 1px); background-size: 32px 32px; }
-  .net-band canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* typing terminal */
+  .tband { background: #0c1622; border-top: 1px solid rgba(148,173,204,0.12); padding: 34px 24px 40px; }
+  .tw { max-width: 1016px; margin: 0 auto; background: #0a121c; border: 1px solid rgba(148,173,204,0.18); border-radius: 12px; box-shadow: 0 20px 50px rgba(0,0,0,0.35); overflow: hidden; }
+  .tw-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid rgba(148,173,204,0.12); font: 500 12px var(--mono); color: #7f93a8; }
+  .tw-bar i { width: 10px; height: 10px; border-radius: 50%; background: #334459; }
+  .tw-bar i:nth-child(1) { background: #f87171; } .tw-bar i:nth-child(2) { background: #fbbf24; } .tw-bar i:nth-child(3) { background: #4ade80; }
+  .tw-bar span { margin-left: 8px; }
+  .tw-body { padding: 16px 20px 18px; font: 13.5px/1.75 var(--mono); color: #c9d4e0; }
+  .tw-cmd .ps { color: #4ade80; margin-right: 8px; }
+  .tw-out { display: grid; grid-template-columns: 150px 1fr; column-gap: 16px; }
+  .tw-out .k { color: #5fb3ff; } .tw-out .v { color: #c9d4e0; } .tw-out .v b { color: #6b7f94; font-weight: 400; }
+  .tw-out > * { transition: opacity .25s ease; }
+  .tband.typing .tw-out > *:not(.on), .tband.typing .tw-end:not(.on) { opacity: 0; }
+  .tw-cur { display: inline-block; width: 8px; height: 1.1em; background: #c9d4e0; vertical-align: -0.2em; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+  html:not(.motion) .tw-cur { animation: none; }
   .scene { pointer-events: none; }
-  html:not(.motion) .net-band { display: none; }
   html.motion .cluster { animation: sway 16s ease-in-out infinite; }
   @keyframes sway { 0%, 100% { transform: rotateX(8deg) rotateY(-20deg); } 50% { transform: rotateX(4deg) rotateY(-6deg); } }
 
@@ -347,18 +358,46 @@
   html.motion .reveal > h2 { transition: opacity .6s, translate .7s cubic-bezier(.2,.8,.2,1); }
 
   @media (max-width: 760px) {
-    .net-band { height: 210px; }
+    .tband { padding: 22px 12px 26px; }
+    .tw-body { font-size: 12px; padding: 14px; }
+    .tw-out { grid-template-columns: 1fr; }
+    .tw-out .k { margin-top: 6px; }
     .motion-btn span { display: none; }
     .cluster .c-photo { width: 138px; height: 172px; }
     .scene { height: 330px; margin-top: 18px; }
     .cluster .c3:not(.c-photo) { scale: 0.78; }
   }
-  @media print { .intro, .net-band, .mq, .motion-btn, .c-photo canvas { display: none !important; } html.motion .reveal * { opacity: 1 !important; translate: none !important; transform: none !important; } }
+  @media print { .intro, .tband, .mq, .motion-btn, .c-photo canvas { display: none !important; } html.motion .reveal * { opacity: 1 !important; translate: none !important; transform: none !important; } }
 </style>
 <script>
 /* motion on by default; the nav toggle switches it off and remembers */
 (function(){var h=document.documentElement,m=null;try{m=localStorage.getItem("motion")}catch(e){}
 if(m!=="off")h.classList.add("motion");})();
+
+/* ---------- skills terminal: types once when scrolled into view ---------- */
+addEventListener("DOMContentLoaded", function () {
+  const tb = document.getElementById("tband"); if (!tb) return;
+  const typed = document.getElementById("tw-typed"), cur1 = document.getElementById("tw-cur1");
+  const items = [...tb.querySelectorAll(".tw-out > *")], end = tb.querySelector(".tw-end");
+  if (!document.documentElement.classList.contains("motion") || !("IntersectionObserver" in window)) { cur1.remove(); return; }
+  const cmd = typed.textContent; typed.textContent = ""; end.style.visibility = "hidden"; tb.classList.add("typing");
+  const io = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; io.disconnect(); setTimeout(run, Math.max(300, 1900 - performance.now())); }, { threshold: 0.4 });
+  io.observe(tb);
+  function run() {
+    let i = 0;
+    const t = setInterval(() => {
+      typed.textContent = cmd.slice(0, ++i);
+      if (i >= cmd.length) { clearInterval(t); setTimeout(out, 350); }
+    }, 70);
+  }
+  function out() {
+    cur1.remove(); let k = 0;
+    const t = setInterval(() => {
+      items[k].classList.add("on"); if (items[k + 1]) items[k + 1].classList.add("on"); k += 2;
+      if (k >= items.length) { clearInterval(t); end.style.visibility = ""; end.classList.add("on"); }
+    }, 110);
+  }
+});
 </script>
 </head>
 <body>
@@ -435,7 +474,14 @@ if(m!=="off")h.classList.add("motion");})();
 </div>
 </div>
 
-<div class="net-band" aria-hidden="true"><canvas id="net"></canvas></div>
+<div class="tband" id="tband" aria-label="Skills overview"><div class="tw">
+  <div class="tw-bar" aria-hidden="true"><i></i><i></i><i></i><span>bash — skills</span></div>
+  <div class="tw-body">
+    <div class="tw-cmd"><span class="ps">$</span><span id="tw-typed">skills --list</span><span class="tw-cur" id="tw-cur1"></span></div>
+    <div class="tw-out"><span class="k">systems</span><span class="v">Linux <b>·</b> Windows Server <b>·</b> Active Directory <b>·</b> Group Policy <b>·</b> DNS/DHCP</span><span class="k">microsoft 365</span><span class="v">M365 admin <b>·</b> Entra ID <b>·</b> Exchange Online <b>·</b> Teams <b>·</b> Intune</span><span class="k">virtualization</span><span class="v">Proxmox VE <b>·</b> VMware ESXi <b>·</b> Docker</span><span class="k">networking</span><span class="v">Cisco <b>·</b> switching <b>·</b> VLANs &amp; subnetting <b>·</b> Wi-Fi <b>·</b> Wireshark</span><span class="k">security</span><span class="v">Fortinet <b>·</b> pfSense/OPNsense <b>·</b> firewalls <b>·</b> honeypots</span><span class="k">automation</span><span class="v">Ansible <b>·</b> YAML</span><span class="k">databases</span><span class="v">PostgreSQL <b>·</b> MySQL <b>·</b> MariaDB</span></div>
+    <div class="tw-end"><span class="ps" style="color:#4ade80;margin-right:8px">$</span><span class="tw-cur"></span></div>
+  </div>
+</div></div>
 <div class="mq" aria-hidden="true">
   <div class="mq-row" data-dir="-1"><div class="mq-in">SYSTEMS <s></s> NETWORKS <s></s> SECURITY <s></s> AUTOMATION <s></s> CLOUD <s></s> SUPPORT <s></s> </div></div>
 </div>
@@ -844,71 +890,7 @@ console.log("%clevi@homelab", "color:#1f4e79;font:600 14px monospace", "\nPsst. 
   }
   if (card && img) { if (img.complete && img.naturalWidth) initParticles(); else img.addEventListener("load", initParticles); }
 
-  /* ---- live network map: skill nodes, links, packets routing between them ---- */
-  const nb = document.querySelector(".net-band"), nc = document.getElementById("net"), nx = nc && nc.getContext("2d");
-  const words = ["Linux","Windows Server","AD DS","Group Policy","DNS","DHCP","M365","Entra ID","Intune","Proxmox","ESXi","Docker","Cisco","VLANs","Wi-Fi","Fortinet","pfSense","Wireshark","Ansible","YAML","PostgreSQL","Backups","Patching","Monitoring","Helpdesk","Homelab"];
-  const COL = ["#5fb3ff","#4ade80","#c084fc","#fbbf24","#67e8f9","#fb7185"];
-  let NW = 0, NH = 0, nodes = [], links = [], packets = [], hover = -1, ndpr = 1;
-  function pill(text, col) { // pre-rendered once, drawn as an image every frame
-    const c = document.createElement("canvas"), g = c.getContext("2d"), f = "500 12px 'IBM Plex Mono', monospace";
-    g.font = f; const w = Math.ceil(g.measureText(text).width) + 30, h = 26;
-    c.width = w * ndpr; c.height = h * ndpr; g.scale(ndpr, ndpr);
-    g.fillStyle = "rgba(16,28,42,0.95)"; g.strokeStyle = col; g.lineWidth = 1;
-    g.beginPath(); g.roundRect(0.5, 0.5, w - 1, h - 1, 7); g.fill(); g.globalAlpha = 0.55; g.stroke(); g.globalAlpha = 1;
-    g.fillStyle = col; g.beginPath(); g.arc(11, h / 2, 3, 0, 7); g.fill();
-    g.font = f; g.fillStyle = "#dbe5ef"; g.textBaseline = "middle"; g.fillText(text, 20, h / 2 + 1);
-    c.w = w; c.h = h; return c;
-  }
-  const glow = (() => { const c = document.createElement("canvas"); c.width = c.height = 32; const g = c.getContext("2d"), r = g.createRadialGradient(16,16,0,16,16,16); r.addColorStop(0,"rgba(255,255,255,1)"); r.addColorStop(0.25,"rgba(120,200,255,0.9)"); r.addColorStop(1,"rgba(95,179,255,0)"); g.fillStyle = r; g.fillRect(0,0,32,32); return c; })();
-  function layoutNet() {
-    if (!nc) return;
-    ndpr = Math.min(2, devicePixelRatio || 1);
-    NW = nb.clientWidth; NH = nb.clientHeight; nc.width = NW * ndpr; nc.height = NH * ndpr;
-    const rowsN = NW < 700 ? 3 : 3, cols = Math.max(3, Math.floor(NW / (NW < 700 ? 130 : 175)));
-    nodes = [];
-    for (let r = 0; r < rowsN; r++) for (let c = 0; c < cols; c++) {
-      const i = nodes.length, w = words[i % words.length], col = COL[i % COL.length];
-      nodes.push({ bx: (c + 0.5 + (r % 2 ? 0.25 : -0.25) + (Math.random() - 0.5) * 0.3) * NW / cols, by: (r + 0.5) * NH / rowsN + (Math.random() - 0.5) * 18,
-        ph: Math.random() * 7, img: pill(w, col), col, ping: 0, x: 0, y: 0 });
-    }
-    nodes.forEach(n => { const m = n.img.w / 2 + 10; n.bx = Math.max(m, Math.min(NW - m, n.bx)); });
-    links = []; const seen = new Set();
-    nodes.forEach((a, i) => {
-      nodes.map((b, j) => [j, Math.hypot(a.bx - b.bx, (a.by - b.by) * 1.6)]).filter(([j]) => j !== i).sort((p, q) => p[1] - q[1]).slice(0, 3)
-        .forEach(([j]) => { const k = i < j ? i + "-" + j : j + "-" + i; if (!seen.has(k)) { seen.add(k); links.push([Math.min(i, j), Math.max(i, j)]); } });
-    });
-    nodes.forEach(n => n.adj = []); links.forEach(([i, j]) => { nodes[i].adj.push(j); nodes[j].adj.push(i); });
-    packets = Array.from({ length: Math.round(links.length * 0.16) }, () => newPacket());
-  }
-  function newPacket(from) {
-    const a = from ?? (Math.random() * nodes.length) | 0, n = nodes[a], b = n.adj[(Math.random() * n.adj.length) | 0];
-    return { a, b, t: from == null ? Math.random() : 0, sp: 0.003 + Math.random() * 0.003 };
-  }
-  if (nc) {
-    nc.addEventListener("pointermove", e => { const r = nc.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let best = -1, bd = 70; nodes.forEach((n, i) => { const d = Math.hypot(n.x - x, n.y - y); if (d < bd) { bd = d; best = i; } }); if (best !== hover && best >= 0) { nodes[best].ping = 1; nodes[best].adj.forEach(() => packets.push(Object.assign(newPacket(best), { sp: 0.018, burst: 1 }))); } hover = best; });
-    nc.addEventListener("pointerleave", () => hover = -1);
-  }
-  function drawNet(now, dt, boost) {
-    nx.setTransform(ndpr, 0, 0, ndpr, 0, 0); nx.clearRect(0, 0, NW, NH);
-    for (const n of nodes) { n.x = n.bx + Math.sin(now / 1900 + n.ph) * 6; n.y = n.by + Math.cos(now / 2300 + n.ph) * 5; }
-    nx.lineWidth = 1; nx.strokeStyle = "rgba(148,173,204,0.16)"; nx.beginPath();
-    for (const [i, j] of links) { nx.moveTo(nodes[i].x, nodes[i].y); nx.lineTo(nodes[j].x, nodes[j].y); }
-    nx.stroke();
-    if (hover >= 0) { const h = nodes[hover]; nx.strokeStyle = h.col; nx.globalAlpha = 0.6; nx.beginPath(); for (const j of h.adj) { nx.moveTo(h.x, h.y); nx.lineTo(nodes[j].x, nodes[j].y); } nx.stroke(); nx.globalAlpha = 1; }
-    for (let k = packets.length - 1; k >= 0; k--) {
-      const p = packets[k]; p.t += p.sp * dt * boost;
-      if (p.t >= 1) { const n = nodes[p.b]; if (p.burst) { n.ping = 1; packets.splice(k, 1); continue; } const nxt = newPacket(p.b); p.a = nxt.a; p.b = nxt.b; p.t = 0; }
-      const A = nodes[p.a], B = nodes[p.b], x = A.x + (B.x - A.x) * p.t, y = A.y + (B.y - A.y) * p.t;
-      nx.drawImage(glow, x - 9, y - 9, 18, 18);
-    }
-    for (const n of nodes) {
-      if (n.ping > 0) { nx.strokeStyle = n.col; nx.globalAlpha = n.ping * 0.7; nx.beginPath(); nx.arc(n.x, n.y, (1 - n.ping) * 34 + 10, 0, 7); nx.stroke(); nx.globalAlpha = 1; n.ping = Math.max(0, n.ping - 0.03 * dt); }
-      const im = n.img, s = n === nodes[hover] ? 1.1 : 1;
-      nx.drawImage(im, n.x - im.w * s / 2, n.y - im.h * s / 2, im.w * s, im.h * s);
-    }
-  }
   function measure() {
-    layoutNet();
     rows.forEach(r => { r.w = r.unit.offsetWidth; });
   }
 
@@ -928,11 +910,11 @@ console.log("%clevi@homelab", "color:#1f4e79;font:600 14px monospace", "\nPsst. 
   /* ---- only animate what is on screen ---- */
   const vis = new Map();
   const watch = el => { if (el) vis.set(el, true); };
-  const band = document.querySelector(".band"), hb = document.querySelector(".net-band"), mq = document.querySelector(".mq");
-  [band, hb, mq].forEach(watch);
+  const band = document.querySelector(".band"), mq = document.querySelector(".mq");
+  [band, mq].forEach(watch);
   if ("IntersectionObserver" in window) {
     const vo = new IntersectionObserver(es => es.forEach(e => vis.set(e.target, e.isIntersecting)));
-    [band, hb, mq].forEach(el => el && vo.observe(el));
+    [band, mq].forEach(el => el && vo.observe(el));
   }
   const on = el => el && vis.get(el);
 
@@ -946,7 +928,6 @@ console.log("%clevi@homelab", "color:#1f4e79;font:600 14px monospace", "\nPsst. 
     if (on(band)) {
       if (P) drawParticles(now);
     }
-    if (on(hb) && nodes.length) drawNet(now, dt, 1);
     if (on(mq)) {
 
       for (const r of rows) {
