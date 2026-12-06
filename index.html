@@ -21,11 +21,20 @@
     --paper: #eceef0; --paper-2: #e2e5e8; --ink: #000; --mute: #5b6169; --line: #c6cace;
     --screen: #161a1f; --screen-ink: #d7dde3; --screen-mute: #8d96a1;
     --blue: #1f5bff; --yellow: #f5c400; --red: #e8312b; --green: #19a15a;
+    --body: #2a2e33; --body-2: #1d2024;
     --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
     --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
     --gut: clamp(20px, 4vw, 64px);
     --ease: cubic-bezier(.65, 0, .35, 1);
   }
+  html[data-theme="dark"] {
+    --paper: #101214; --paper-2: #1a1d21; --ink: #f1f2f4; --mute: #9aa1a9; --line: #2c3036;
+    --body: #c4c9cf; --body-2: #dde1e5; --blue: #4d7dff;
+  }
+  html[data-theme="dark"] .portrait img { filter: grayscale(1) contrast(1.05) brightness(0.92); }
+  html[data-theme="dark"] .portrait:hover img { filter: none; }
+  html[data-theme="dark"] .btn.primary:hover { color: #fff; }
+  html { color-scheme: light; } html[data-theme="dark"] { color-scheme: dark; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
   body { background: var(--paper); color: var(--ink); font: 400 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
@@ -49,13 +58,17 @@
   .motion-btn i { width: 26px; height: 14px; border-radius: 7px; background: var(--line); position: relative; transition: background .2s; }
   .motion-btn i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: #fff; transition: left .2s; }
   html.motion .motion-btn i { background: var(--ink); }
+  html.motion .motion-btn i::after { background: var(--paper); }
+  .theme-btn { display: inline-grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--ink); border-radius: 50%; background: none; color: var(--ink); cursor: pointer; transition: background .2s, color .2s; }
+  .theme-btn:hover { background: var(--ink); color: var(--paper); }
+  .theme-btn svg { width: 16px; height: 16px; }
   html.motion .motion-btn i::after { left: 14px; }
 
   /* ---------- hero ---------- */
   .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px; align-items: center; padding: 3vh 0 0; min-height: min(62vh, 620px); }
   .role { font: 600 clamp(24px, 2.4vw, 34px)/1.15 var(--sans); letter-spacing: -0.015em; max-width: 22ch; }
   .role .dot { display: inline-block; width: 0.42em; height: 0.42em; background: var(--green); margin-right: 0.35em; vertical-align: 0.12em; }
-  .lede { margin-top: 18px; font-size: 17.5px; color: #2a2e33; max-width: 46ch; }
+  .lede { margin-top: 18px; font-size: 17.5px; color: var(--body); max-width: 46ch; }
   .meta { margin-top: 14px; font-size: 14.5px; color: var(--mute); }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
   .btn { display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 18px; border: 1px solid var(--ink); border-radius: 999px; background: none; color: var(--ink); font: 600 15px var(--sans); text-decoration: none; cursor: pointer; transition: background .2s, color .2s; }
@@ -69,33 +82,12 @@
   html.motion .name .ch { animation: rise 1.1s var(--ease) both; animation-delay: calc(0.15s + var(--k) * 0.04s); }
   @keyframes rise { from { transform: translateY(105%); } }
 
-  /* 3D cluster of screens around the photo */
-  .scene { position: relative; height: 500px; perspective: 1200px; pointer-events: none; }
-  .cluster { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(7deg) rotateY(-16deg); }
-  html.motion .cluster { animation: sway 18s ease-in-out infinite; }
-  @keyframes sway { 0%, 100% { transform: rotateX(7deg) rotateY(-18deg); } 50% { transform: rotateX(4deg) rotateY(-8deg); } }
-  .c3 { position: absolute; left: 50%; top: 50%; border-radius: 10px; background: var(--screen); color: var(--screen-ink); font: 12.5px/1.6 var(--mono); box-shadow: 0 24px 50px rgba(20, 26, 34, 0.28); transform: translate(-50%, -50%) translate3d(var(--x, 0px), var(--y, 0px), var(--z, 0px)) rotateZ(var(--r, 0deg)); transition: transform 1.8s var(--ease); }
-  .c-photo { z-index: 5; width: 240px; height: 304px; overflow: hidden; background: #000; transform: translate(-50%, -50%) translateZ(150px) rotateZ(-2deg); }
-  .c-photo img { width: 100%; height: 100%; object-fit: cover; }
-  .c-photo canvas { display: none; }
-  .c-term { width: 250px; padding: 10px 14px 12px; }
-  .c-term .bar { display: flex; gap: 5px; align-items: center; margin: -2px 0 8px; color: var(--screen-mute); font-size: 11px; }
-  .c-term .bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
-  .c-term .bar i:nth-child(2) { background: var(--yellow); } .c-term .bar i:nth-child(3) { background: var(--green); }
-  .c-term .bar span { margin-left: 6px; }
-  .c-term pre { font: inherit; white-space: pre; }
-  .c-term .d { color: var(--screen-mute); } .c-term .g { color: #3ddc84; } .c-term .y { color: var(--yellow); }
-  .c-vm { width: 190px; padding: 12px 14px; }
-  .c-net { width: 200px; padding: 12px 14px 8px; }
-  .c-fw { width: 220px; padding: 12px 14px; }
-  .lbl { font-size: 11px; color: var(--screen-mute); margin-bottom: 6px; }
-  .meter { display: grid; grid-template-columns: 34px 1fr; align-items: center; gap: 8px; margin-top: 6px; font-size: 10.5px; color: var(--screen-mute); }
-  .meter b { height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
-  .meter i { display: block; height: 100%; width: var(--v); background: #6f9bff; border-radius: 3px; }
-  .c-net svg { width: 100%; height: auto; }
-  .rule { font-size: 11.5px; }
-  .rule em { font-style: normal; display: inline-block; width: 42px; }
-  .rule .ok { color: #3ddc84; } .rule .no { color: #ff6b63; }
+  /* portrait: one quiet image, greyscale until you point at it */
+  .portrait { justify-self: end; width: min(100%, 440px); aspect-ratio: 4 / 5; overflow: hidden; background: var(--paper-2); }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.08); transition: filter .6s var(--ease), transform .9s var(--ease); }
+  .portrait:hover img { filter: none; transform: scale(1.02); }
+  html.motion .portrait { animation: unveil 1.2s var(--ease) both .2s; }
+  @keyframes unveil { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
 
   /* ---------- marquee ---------- */
   .mq { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); overflow: hidden; white-space: nowrap; padding: 12px 0 10px; }
@@ -115,7 +107,7 @@
   .svc::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); }
   .svc h3 { font: 700 clamp(34px, 3.6vw, 60px)/1 var(--sans); font-stretch: 62%; text-transform: uppercase; letter-spacing: 0; display: flex; align-items: center; gap: 14px; transition: color .3s; }
   .svc h3::before { content: ""; width: 0.34em; height: 0.34em; background: var(--c); flex: none; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 16.5px; color: #1d2024; transition: color .3s; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 16.5px; color: var(--body-2); transition: color .3s; }
   .chip:not(:last-child)::after { content: ","; }
   .svc:hover::before { transform: scaleX(1); }
   .svc:hover h3, .svc:hover .chips { color: var(--paper); }
@@ -127,7 +119,7 @@
   .job h3 { font: 600 19px/1.3 var(--sans); }
   .job h3 .current { display: none; } .x-current { display: inline-block; margin-left: 10px; padding: 1px 8px; font: 600 12px/1.6 var(--sans); background: var(--green); color: #fff; border-radius: 999px; vertical-align: 2px; }
   .org { color: var(--mute); font-size: 15px; }
-  .job ul { font-size: 15.5px; color: #2a2e33; }
+  .job ul { font-size: 15.5px; color: var(--body); }
   .job li { padding-left: 16px; position: relative; }
   .job li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 6px; height: 1px; background: var(--ink); }
 
@@ -138,13 +130,13 @@
   .kind { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--mute); }
   .kind i { width: 9px; height: 9px; background: var(--c); }
   .proj h3 { font: 700 clamp(28px, 2.5vw, 40px)/1.02 var(--sans); font-stretch: 62%; text-transform: uppercase; margin: 10px 0 10px; }
-  .proj p:not(.kind) { font-size: 15.5px; color: #2a2e33; max-width: 52ch; }
+  .proj p:not(.kind) { font-size: 15.5px; color: var(--body); max-width: 52ch; }
 
   /* education + certificates */
   .rows li { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; padding: 12px 0; border-bottom: 1px solid var(--line); }
   .rows li:first-child { border-top: 1px solid var(--line); }
   .rows h3 { font: 600 17px/1.35 var(--sans); }
-  .rows p { font-size: 15px; color: #2a2e33; }
+  .rows p { font-size: 15px; color: var(--body); }
   .rows .org { color: var(--mute); }
   .rows .when { font-size: 14.5px; color: var(--mute); white-space: nowrap; }
   .certs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
@@ -168,7 +160,7 @@
   }
   @media (max-width: 1100px) {
     .hero { grid-template-columns: 1fr; }
-    .scene { height: 420px; order: -1; }
+    .portrait { justify-self: start; width: min(100%, 360px); order: -1; }
     .job { grid-template-columns: 110px 1fr; }
     .job ul { grid-column: 2; }
   }
@@ -178,9 +170,7 @@
     .nav-links { gap: 14px; }
     .nav-links > a { display: none; }
     .motion-btn span { display: none; }
-    .scene { height: 340px; margin: 0 calc(var(--gut) * -1); }
-    .c3 { scale: 0.74; }
-    .c-photo { width: 170px; height: 216px; scale: 1; }
+    .portrait { width: 62%; }
     .name { white-space: normal; font-size: 22vw; }
     main section { grid-template-columns: 1fr; gap: 16px; padding: 40px 0; }
     .svc { grid-template-columns: 1fr; gap: 8px; }
@@ -195,8 +185,9 @@
 
   @media print {
     @page { margin: 14mm; }
+    html, html[data-theme="dark"] { --paper: #fff; --ink: #000; --mute: #555; --line: #ccc; --body: #222; --body-2: #111; }
     body { background: #fff; font-size: 11pt; }
-    .nav-links, .scene, .mq, .actions, .term-backdrop, .big-link, footer { display: none !important; }
+    .nav-links, .portrait, .mq, .actions, .term-backdrop, .big-link, footer { display: none !important; }
     .hero { display: block; min-height: 0; padding: 0; }
     .name { font-size: 54pt; white-space: normal; margin: 4mm 0; }
     .name .ch { animation: none !important; transform: none !important; }
@@ -223,7 +214,10 @@
 <script>
 /* motion on by default; the nav toggle switches it off and remembers */
 (function(){var h=document.documentElement,m=null;try{m=localStorage.getItem("motion")}catch(e){}
-if(m!=="off")h.classList.add("motion");})();
+if(m!=="off")h.classList.add("motion");
+var t=null;try{t=localStorage.getItem("theme")}catch(e){}
+if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+h.dataset.theme=t;})();
 </script>
 </head>
 <body>
@@ -234,6 +228,7 @@ if(m!=="off")h.classList.add("motion");})();
       <a href="#experience" data-i18n="n_exp">Experience</a>
       <a href="#skills" data-i18n="n_skills">Skills</a>
       <a href="#contact" data-i18n="n_contact">Contact</a>
+      <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
       <button type="button" class="motion-btn" id="motion-btn" aria-pressed="false"><i></i><span>Motion</span></button>
       <div class="langs" role="group" aria-label="Language">
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
@@ -254,36 +249,7 @@ if(m!=="off")h.classList.add("motion");})();
         <button type="button" class="btn" onclick="window.print()"><span data-i18n="b_pdf">Save as PDF</span></button>
       </div>
     </div>
-    <div class="scene" aria-hidden="true">
-      <div class="cluster" id="cluster">
-        <div class="c3 c-photo"><img src="me.jpg" alt="" width="240" height="304"></div>
-        <div class="c3 c-term">
-            <div class="bar"><i></i><i></i><i></i><span>ansible</span></div>
-<pre><span class="d">$</span> ansible-playbook site.yml
-<span class="g">ok</span>: [web-01]
-<span class="y">changed</span>: [db-01]
-<span class="g">ok</span>: [dc-01]
-<span class="d">PLAY RECAP</span> <span class="g">failed=0</span></pre>
-          </div>
-          <div class="c3 c-vm">
-            <div class="lbl">proxmox / homelab</div>
-            <div class="meter"><span>CPU</span><b><i style="--v:38%"></i></b></div>
-            <div class="meter"><span>RAM</span><b><i style="--v:64%"></i></b></div>
-            <div class="meter"><span>DISK</span><b><i style="--v:47%"></i></b></div>
-          </div>
-          <div class="c3 c-net">
-            <div class="lbl">network / vlans</div>
-            <svg viewBox="0 0 160 90"><g stroke="#6f9bff" stroke-width="1.5" fill="none"><path d="M80 18v22M80 40L30 62M80 40v22M80 40l50 22"/></g><g fill="#161a1f" stroke="#6f9bff" stroke-width="1.5"><rect x="66" y="6" width="28" height="14" rx="3"/><rect x="66" y="34" width="28" height="12" rx="3"/></g><g fill="#6f9bff"><circle cx="30" cy="68" r="6"/><circle cx="80" cy="68" r="6" fill="#3ddc84"/><circle cx="130" cy="68" r="6" fill="#f5c400"/></g><g fill="#8d96a1" font-family="IBM Plex Mono,monospace" font-size="8" text-anchor="middle"><text x="30" y="86">vlan10</text><text x="80" y="86">vlan20</text><text x="130" y="86">vlan30</text></g></svg>
-          </div>
-          <div class="c3 c-fw">
-            <div class="lbl">firewall / rules</div>
-            <div class="rule"><em class="ok">pass</em> lan → wan :443</div>
-            <div class="rule"><em class="ok">pass</em> mgmt → any :22</div>
-            <div class="rule"><em class="no">block</em> iot → lan *</div>
-          </div>
-
-      </div>
-    </div>
+    <figure class="portrait"><img src="me.jpg" alt="Levente Grozly" width="480" height="600"></figure>
   </header>
   <h1 class="name">Levente Grozly</h1>
 </div>
@@ -419,6 +385,14 @@ if(m!=="off")h.classList.add("motion");})();
 
 <script>
 
+/* ---------- light / dark ---------- */
+(function () {
+  const H = document.documentElement, b = document.getElementById("theme-btn"), meta = document.querySelector('meta[name="theme-color"]');
+  function sync() { const d = H.dataset.theme === "dark"; b.setAttribute("aria-label", d ? "Switch to light mode" : "Switch to dark mode"); b.setAttribute("aria-pressed", d); meta.content = d ? "#101214" : "#eceef0"; }
+  b.addEventListener("click", () => { H.dataset.theme = H.dataset.theme === "dark" ? "light" : "dark"; try { localStorage.setItem("theme", H.dataset.theme); } catch (e) {} sync(); });
+  sync();
+})();
+
 /* ===================== MOTION (one load moment, one slow loop) ===================== */
 (function () {
   const H = document.documentElement, M = H.classList.contains("motion");
@@ -438,24 +412,6 @@ if(m!=="off")h.classList.add("motion");})();
     if (used > 0) nm.style.fontSize = Math.floor(cs * avail / used * 0.995) + "px";
   }
   fitName(); if (document.fonts) document.fonts.ready.then(fitName); addEventListener("resize", fitName);
-
-  /* screens fan out from behind the photo, then reshuffle slowly */
-  const cl = document.getElementById("cluster"), scene = cl && cl.parentElement;
-  const cards = cl ? [...cl.querySelectorAll(".c3:not(.c-photo)")] : [];
-  const SLOTS = [[-215, -128, 20, -4], [215, -140, -40, 3], [205, 128, 30, 4], [-200, 136, -10, -3]];
-  let shift = 0;
-  function place() {
-    const k = Math.min(1.25, scene.clientWidth / 600);
-    cards.forEach((c, i) => {
-      const [x, y, z, r] = SLOTS[(i + shift) % SLOTS.length];
-      c.style.setProperty("--x", x * k + "px"); c.style.setProperty("--y", y * k + "px");
-      c.style.setProperty("--z", z + "px"); c.style.setProperty("--r", r + "deg");
-    });
-  }
-  if (cl) {
-    addEventListener("resize", place);
-    if (M) { setTimeout(place, 500); setInterval(() => { if (!document.hidden) { shift++; place(); } }, 9000); } else place();
-  }
 
   /* marquee: slow drift, measured once, paused off-screen */
   const mq = document.querySelector(".mq"), el = mq && mq.querySelector(".mq-in");
