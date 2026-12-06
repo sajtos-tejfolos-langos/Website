@@ -214,7 +214,7 @@
   /* ===== wow layer: 3D card scene ===== */
   .band .hero { grid-template-columns: 1.05fr 1fr; gap: 24px; }
   .scene { position: relative; height: 380px; perspective: 1100px; }
-  .cluster { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(var(--rx, 8deg)) rotateY(var(--ry, -14deg)); transition: transform 0.6s cubic-bezier(.2,.7,.2,1); }
+  .cluster { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(8deg) rotateY(-14deg); }
   .c3 { position: absolute; border-radius: 12px; background: rgba(16, 28, 42, 0.92); border: 1px solid rgba(148,173,204,0.22); box-shadow: 0 18px 40px rgba(0,0,0,0.45); color: #c9d4e0; font: 12px/1.55 var(--mono); transform-style: preserve-3d; animation: float 7s ease-in-out infinite; backface-visibility: hidden; }
   .c3 pre { margin: 0; font: inherit; white-space: pre; }
   .c3 .g { color: #4ade80; } .c3 .y { color: #e3b341; } .c3 .d { color: #7f93a8; } .c3 .b { color: #5fb3ff; }
@@ -229,8 +229,8 @@
   .c-vm { width: 190px; padding: 12px 14px; right: -2%; top: 2%; transform: translateZ(-20px) rotateZ(4deg); animation-delay: -5s; }
   .meter { display: grid; grid-template-columns: 34px 1fr; align-items: center; gap: 8px; margin-top: 6px; font-size: 10.5px; color: #9aacbf; }
   .meter b { height: 6px; border-radius: 3px; background: rgba(148,173,204,0.15); overflow: hidden; }
-  .meter i { display: block; height: 100%; width: var(--v); background: linear-gradient(90deg, #4ade80, #5fb3ff); border-radius: 3px; animation: load 3.6s ease-in-out infinite alternate; }
-  @keyframes load { from { width: calc(var(--v) * 0.7); } to { width: var(--v); } }
+  .meter i { display: block; height: 100%; width: var(--v); background: linear-gradient(90deg, #4ade80, #5fb3ff); border-radius: 3px; transform-origin: left; animation: load 3.6s ease-in-out infinite alternate; }
+  @keyframes load { from { transform: scaleX(0.7); } to { transform: none; } }
   .c-net { width: 200px; padding: 12px 14px 8px; left: 4%; bottom: 2%; transform: translateZ(10px) rotateZ(-4deg); animation-delay: -2s; }
   .c-net svg { width: 100%; height: auto; display: block; }
   .c-fw { width: 210px; padding: 12px 14px; right: 2%; bottom: 6%; transform: translateZ(60px) rotateZ(3deg); animation-delay: -4s; }
@@ -309,7 +309,7 @@
   /* twisting helix ribbon */
   .helix-band { background: #0c1622; height: 230px; position: relative; overflow: hidden; perspective: 900px; border-top: 1px solid rgba(148,173,204,0.12); --sp: 58px; --tw: 62px; --th: 112px; --tz: 64px; }
   .helix { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; }
-  .tile { position: absolute; width: var(--tw); height: var(--th); margin: calc(var(--th) / -2) 0 0 calc(var(--tw) / -2); border-radius: 10px; transform: translateX(calc((var(--i) - var(--n) / 2) * var(--sp))) rotateX(calc(var(--a, 0) * 1deg + var(--i) * 15deg)) translateZ(var(--tz)); background: var(--bg); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.18); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; overflow: hidden; }
+  .tile { position: absolute; width: var(--tw); height: var(--th); margin: calc(var(--th) / -2) 0 0 calc(var(--tw) / -2); border-radius: 10px; background: var(--bg); will-change: transform; backface-visibility: hidden; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.18); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; overflow: hidden; }
   .tile::before { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255,255,255,0.35), transparent 45%); }
   .tile span { position: relative; writing-mode: vertical-rl; transform: rotate(180deg); font: 600 11px var(--mono); color: rgba(255,255,255,0.92); letter-spacing: 0.06em; text-transform: uppercase; }
   html:not(.motion) .helix-band { display: none; }
@@ -322,6 +322,8 @@
   .mq-row.out .mq-in { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
   .mq-in s { display: inline-block; width: 0.42em; height: 0.42em; background: linear-gradient(135deg, #5fb3ff, #4ade80); transform: rotate(45deg) translateY(-0.08em); margin: 0 0.32em; text-decoration: none; }
   html:not(.motion) .mq-row.out { display: none; }
+  html:not(.motion) .mq-row { text-align: center; white-space: normal; }
+  html:not(.motion) .mq-in { font-size: clamp(28px, 4vw, 56px); }
 
   /* skills: black bar sweep + scramble */
   .skill-row h3 { position: relative; z-index: 0; display: inline-block; justify-self: start; padding: 2px 8px; margin-left: -8px; font-family: var(--mono); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; transition: color 0.3s; }
@@ -385,7 +387,6 @@ if(m!=="off")h.classList.add("motion");})();
 
   <header class="hero">
       <div>
-        <p class="prompt" aria-hidden="true"><span class="u">levi@groningen</span>:<span class="p">~</span>$ whoami</p>
         <p class="eyebrow"><span class="live"></span><span data-i18n="role">Junior System Administrator</span></p>
         <h1>Levente Grozly</h1>
         <p class="lede" data-i18n="lede">I keep servers, networks and users running smoothly. I work with Windows and Linux servers, Active Directory and Microsoft 365, Cisco and Fortinet networks, and Proxmox and VMware, with Ansible for automation and a homelab where I test everything first.</p>
@@ -450,7 +451,7 @@ if(m!=="off")h.classList.add("motion");})();
     <section id="about" aria-labelledby="h-about">
       <h2 id="h-about" data-i18n="h_about">About</h2>
       <div>
-        <p data-i18n="about">I'm 22, based in Groningen, and I've worked in IT since 2021. I completed MBO 4 Expert IT Systems and Devices at Alfa-college and studied HBO ICT at Hanze University. Alongside my work I run a homelab, where I build and break things to learn, from a honeypot that logs real attacks to automated server setups. I'm a fast learner who enjoys solving problems and working with people.</p>
+        <p data-i18n="about">I'm 23, based in Groningen, and I've worked in IT since 2021. I completed MBO 4 Expert IT Systems and Devices at Alfa-college and studied HBO ICT at Hanze University. Alongside my work I run a homelab, where I build and break things to learn, from a honeypot that logs real attacks to automated server setups. I'm a fast learner who enjoys solving problems and working with people.</p>
       </div>
     </section>
 
@@ -597,7 +598,7 @@ const T = {
     lede: "Ik zorg dat servers, netwerken en gebruikers soepel blijven draaien. Mijn achtergrond ligt in Linux en Windows Server, Active Directory, Cisco- en Fortinet-netwerken, met Ansible voor automatisering en een homelab waarin ik alles eerst test.",
     b_li: "Connect op LinkedIn", b_pdf: "Opslaan als pdf", s_yrs: "in de IT sinds", s_cert: "certificaten", s_lang: "talen", s_roles: "functies", b_li2: "Stuur me een bericht op LinkedIn",
     h_about: "Over mij",
-    about: "Ik ben 22, woon in Groningen en werk sinds 2021 in de IT. Ik heb mbo 4 Expert IT Systems and Devices afgerond bij Alfa-college en HBO ICT gestudeerd aan de Hanzehogeschool. Naast mijn werk draai ik een homelab waarin ik dingen bouw en kapotmaak om te leren, van een honeypot die echte aanvallen logt tot geautomatiseerde serverinstallaties. Ik leer snel, los graag problemen op en werk graag met mensen.",
+    about: "Ik ben 23, woon in Groningen en werk sinds 2021 in de IT. Ik heb mbo 4 Expert IT Systems and Devices afgerond bij Alfa-college en HBO ICT gestudeerd aan de Hanzehogeschool. Naast mijn werk draai ik een homelab waarin ik dingen bouw en kapotmaak om te leren, van een honeypot die echte aanvallen logt tot geautomatiseerde serverinstallaties. Ik leer snel, los graag problemen op en werk graag met mensen.",
     h_exp: "Ervaring", current: "Huidig", present: "Heden",
     d_now: "Dagelijks beheer van servers, netwerken en gebruikersaccounts.",
     t_scaf: "Steigerbouwer", d_scaf: "Opbouwen, afbreken en onderhouden van steigers, met veel aandacht voor veiligheid en efficiëntie.",
@@ -618,7 +619,7 @@ const T = {
     lede: "Gondoskodom róla, hogy a szerverek, a hálózatok és a felhasználók zavartalanul működjenek. Linux és Windows Server, Active Directory, Cisco és Fortinet hálózatok terén van tapasztalatom, az automatizáláshoz Ansible-t használok, és mindent előbb a saját homelabomban tesztelek.",
     b_li: "Kapcsolódj a LinkedInen", b_pdf: "Mentés PDF-ként", s_yrs: "óta az IT-ban", s_cert: "oklevél", s_lang: "nyelv", s_roles: "munkakör", b_li2: "Írj nekem LinkedInen",
     h_about: "Rólam",
-    about: "22 éves vagyok, Groningenben élek, és 2021 óta dolgozom az IT területén. Az Alfa-college-ban elvégeztem az Expert IT Systems and Devices (MBO 4) képzést, majd HBO ICT-t tanultam a Hanze egyetemen. A munkám mellett homelabot üzemeltetek, ahol tanulás céljából építek és rontok el dolgokat, a valódi támadásokat naplózó honeypottól az automatizált szervertelepítésekig. Gyorsan tanulok, szeretek problémákat megoldani és emberekkel dolgozni.",
+    about: "23 éves vagyok, Groningenben élek, és 2021 óta dolgozom az IT területén. Az Alfa-college-ban elvégeztem az Expert IT Systems and Devices (MBO 4) képzést, majd HBO ICT-t tanultam a Hanze egyetemen. A munkám mellett homelabot üzemeltetek, ahol tanulás céljából építek és rontok el dolgokat, a valódi támadásokat naplózó honeypottól az automatizált szervertelepítésekig. Gyorsan tanulok, szeretek problémákat megoldani és emberekkel dolgozni.",
     h_exp: "Tapasztalat", current: "Jelenlegi", present: "Jelenleg",
     d_now: "Szerverek, hálózatok és felhasználói fiókok napi szintű üzemeltetése.",
     t_scaf: "Állványozó", d_scaf: "Állványok felállítása, bontása és karbantartása, kiemelt figyelemmel a biztonságra és a hatékonyságra.",
@@ -707,7 +708,7 @@ const C = {
   whoami: () => `levente grozly <span class="d">· junior system administrator · groningen, nl</span>`,
   neofetch: () => `<span class="g">levi</span>@<span class="g">homelab</span>
 ----------------
-<span class="b">OS</span>:        Human 22.0 LTS
+<span class="b">OS</span>:        Human 23.0 LTS
 <span class="b">Host</span>:      Groningen, NL
 <span class="b">Uptime</span>:    ${yrs} years in IT
 <span class="b">Shell</span>:     bash, powershell
@@ -805,7 +806,7 @@ console.log("%clevi@homelab", "color:#1f4e79;font:600 14px monospace", "\nPsst. 
   function initParticles() {
     try {
       pw = card.clientWidth; ph = card.clientHeight;
-      const cols = Math.round(pw / 2.6), rows = Math.round(ph / 2.6);
+      const cols = Math.round(pw / 3.4), rows = Math.round(ph / 3.4);
       const off = document.createElement("canvas"); off.width = cols; off.height = rows;
       const o = off.getContext("2d");
       const ir = img.naturalWidth / img.naturalHeight, br = cols / rows; let sw = img.naturalWidth, sh = img.naturalHeight, sx = 0, sy = 0;
@@ -819,8 +820,9 @@ console.log("%clevi@homelab", "color:#1f4e79;font:600 14px monospace", "\nPsst. 
       for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
         const j = (y * cols + x) * 4;
         const a = Math.random() * Math.PI * 2, rr = 120 + Math.random() * 260;
-        P.push({ hx: pad + x * cs, hy: pad + y * cs, sx: CW / 2 + Math.cos(a) * rr, sy: CH / 2 + Math.sin(a) * rr * 0.8, d: Math.random() * 0.35, c: `rgb(${d[j]},${d[j+1]},${d[j+2]})` });
+        P.push({ hx: pad + x * cs, hy: pad + y * cs, sx: CW / 2 + Math.cos(a) * rr, sy: CH / 2 + Math.sin(a) * rr * 0.8, d: Math.random() * 0.35, c: `rgb(${d[j] & 0xf0},${d[j+1] & 0xf0},${d[j+2] & 0xf0})` });
       }
+      P.sort((a, b) => a.c < b.c ? -1 : 1);
       P.cs = cs + 0.6;
       card.classList.add("particles");
     } catch (e) { P = null; }
@@ -832,17 +834,20 @@ console.log("%clevi@homelab", "color:#1f4e79;font:600 14px monospace", "\nPsst. 
     const T = 9000, t = ((now - cyc0) % T + T) % T;
     let prog, solid = false;
     if (now < cyc0) prog = 0; else if (t < 1800) prog = t / 1800; else if (t < 7000) { prog = 1; solid = true; } else if (t < 8400) prog = 1 - (t - 7000) / 1400; else prog = 0;
+    if (solid && P.wasSolid) return;
+    P.wasSolid = solid;
     card.classList.toggle("solid", solid);
     ctx.clearRect(0, 0, CW, CH);
     if (solid) return;
-    const rx = (mx * CW) | 0;
+    if (prog <= 0) return;
+    ctx.globalAlpha = 0.35 + prog * 0.65;
+    let cur = "";
     for (const p of P) {
       const q = ease(Math.max(0, Math.min(1, (prog * 1.35) - p.d)));
       const sw = (1 - q) * 60 * Math.sin(now / 400 + p.hy * 0.05);
-      const x = p.sx + (p.hx - p.sx) * q + sw, y = p.sy + (p.hy - p.sy) * q;
-      ctx.globalAlpha = 0.25 + q * 0.75; ctx.fillStyle = p.c;
+      if (p.c !== cur) { cur = p.c; ctx.fillStyle = cur; }
       const sz = P.cs * (0.6 + q * 0.4);
-      ctx.fillRect(x, y, sz, sz);
+      ctx.fillRect(p.sx + (p.hx - p.sx) * q + sw, p.sy + (p.hy - p.sy) * q, sz, sz);
     }
     ctx.globalAlpha = 1;
   }
@@ -852,39 +857,79 @@ console.log("%clevi@homelab", "color:#1f4e79;font:600 14px monospace", "\nPsst. 
   const hx = document.getElementById("helix");
   const words = ["linux","windows","ad ds","gpo","dns","m365","entra","intune","proxmox","esxi","docker","cisco","vlan","wi-fi","fortinet","pfsense","wireshark","ansible","yaml","postgres","mysql","backup","patching","monitor","helpdesk","homelab"];
   const pal = ["linear-gradient(340deg,#1d4ed8,#5fb3ff)","linear-gradient(340deg,#0f766e,#4ade80)","linear-gradient(340deg,#7c3aed,#c084fc)","linear-gradient(340deg,#b45309,#fbbf24)","linear-gradient(340deg,#be123c,#fb7185)","linear-gradient(340deg,#0e7490,#67e8f9)"];
-  if (hx) { hx.style.setProperty("--n", words.length - 1); hx.innerHTML = words.map((w, i) => `<div class="tile" style="--i:${i};--bg:${pal[i % pal.length]}"><span>${w}</span></div>`).join(""); }
+  let tiles = [], sp = 58, tz = 64;
+  function buildTiles() {
+    const n = Math.max(words.length, Math.ceil(innerWidth / sp) + 2);
+    if (n === tiles.length) return;
+    hx.innerHTML = Array.from({ length: n }, (_, i) => `<div class="tile" style="--bg:${pal[i % pal.length]}"><span>${words[i % words.length]}</span></div>`).join("");
+    tiles = [...hx.children];
+  }
+  function measure() {
+    if (hx) { const cs = getComputedStyle(hx.parentElement); sp = parseFloat(cs.getPropertyValue("--sp")) || 58; tz = parseFloat(cs.getPropertyValue("--tz")) || 64; buildTiles(); }
+    rows.forEach(r => { r.w = r.unit.offsetWidth; });
+  }
 
-  /* ---- giant marquee: drifts, speeds up and skews with scroll ---- */
-  const rows = [...document.querySelectorAll(".mq-row")].map(r => { const el = r.querySelector(".mq-in"); el.innerHTML = el.innerHTML.repeat(4); return { el, dir: +r.dataset.dir, x: 0 }; });
-  let lastY = scrollY, vel = 0, ang = 0;
+  /* ---- giant marquee: enough copies to fill any screen; width measured once, not every frame ---- */
+  const rows = [...document.querySelectorAll(".mq-row")].map(r => {
+    const el = r.querySelector(".mq-in"), html = el.innerHTML;
+    el.innerHTML = `<span class="mq-u">${html}</span>`;
+    const unit = el.firstChild, copies = Math.max(2, Math.ceil(screen.width * 2 / Math.max(1, unit.offsetWidth)) + 1);
+    el.innerHTML = `<span class="mq-u">${html}</span>`.repeat(copies);
+    return { el, unit: el.firstChild, dir: +r.dataset.dir, x: 0, w: 1 };
+  });
+  measure();
+  rows.forEach(r => { r.x = -r.w / 2; r.el.style.transform = `translate3d(${r.x}px,0,0)`; });
+  let rz = 0; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(measure, 150); });
+
+  /* ---- only animate what is on screen ---- */
+  const vis = new Map();
+  const watch = el => { if (el) vis.set(el, true); };
+  const band = document.querySelector(".band"), hb = document.querySelector(".helix-band"), mq = document.querySelector(".mq");
+  [band, hb, mq].forEach(watch);
+  if ("IntersectionObserver" in window) {
+    const vo = new IntersectionObserver(es => es.forEach(e => vis.set(e.target, e.isIntersecting)));
+    [band, hb, mq].forEach(el => el && vo.observe(el));
+  }
+  const on = el => el && vis.get(el);
+
+  let lastY = scrollY, vel = 0, ang = 0, last = performance.now();
   addEventListener("scroll", () => { vel += (scrollY - lastY) * 0.06; lastY = scrollY; }, { passive: true });
 
-  /* ---- one animation loop ---- */
+  /* ---- one animation loop (time-based, so slow machines don't slow it down) ---- */
   function loop(now) {
-    vel *= 0.92;
-    if (cl) { cl.style.setProperty("--ry", (-14 + mx * 26 + Math.sin(now / 2600) * 8).toFixed(2) + "deg"); cl.style.setProperty("--rx", (8 - my * 18 + Math.cos(now / 3100) * 4).toFixed(2) + "deg"); }
-    if (P) drawParticles(now);
-    if (hx) { ang += 0.55 + Math.abs(vel) * 0.9; hx.style.setProperty("--a", ang.toFixed(2)); }
-    for (const r of rows) {
-      const w = r.el.scrollWidth / 4;
-      r.x += r.dir * (0.7 + Math.abs(vel) * 1.6);
-      if (r.x <= -w) r.x += w; if (r.x > 0) r.x -= w;
-      r.el.style.transform = `translateX(${r.x.toFixed(1)}px) skewX(${Math.max(-12, Math.min(12, -vel * 0.8)).toFixed(2)}deg)`;
+    const dt = Math.min(50, now - last) / 16.67; last = now;
+    vel *= Math.pow(0.92, dt);
+    if (on(band)) {
+      if (cl) cl.style.transform = `rotateX(${(8 - my * 18 + Math.cos(now / 3100) * 4).toFixed(2)}deg) rotateY(${(-14 + mx * 26 + Math.sin(now / 2600) * 8).toFixed(2)}deg)`;
+      if (P) drawParticles(now);
+    }
+    if (on(hb) && tiles.length) {
+      ang += (0.55 + Math.abs(vel) * 0.9) * dt;
+      const n2 = (tiles.length - 1) / 2;
+      for (let i = 0; i < tiles.length; i++) tiles[i].style.transform = `translate3d(${((i - n2) * sp).toFixed(1)}px,0,0) rotateX(${(ang + i * 15).toFixed(1)}deg) translateZ(${tz}px)`;
+    }
+    if (on(mq)) {
+      const sk = Math.max(-12, Math.min(12, -vel * 0.8)).toFixed(2);
+      for (const r of rows) {
+        r.x += r.dir * (0.7 + Math.abs(vel) * 1.6) * dt;
+        if (r.x <= -r.w) r.x += r.w; if (r.x > 0) r.x -= r.w;
+        r.el.style.transform = `translate3d(${r.x.toFixed(1)}px,0,0) skewX(${sk}deg)`;
+      }
     }
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
-  for (const r of rows) r.x = -r.el.scrollWidth / 8;
 
   /* ---- skills: scramble the label on hover ---- */
   const GL = "!<>-_\\/[]{}=+*^?#01";
   document.querySelectorAll(".skill-row").forEach(row => {
     const h = row.querySelector("h3"); let timer = 0;
     row.addEventListener("mouseenter", () => {
-      const final = h.textContent; let f = 0; clearInterval(timer);
+      if (!h.dataset.orig) h.dataset.orig = h.textContent; // real label, even if re-hovered mid-scramble
+      const final = h.dataset.orig; let f = 0; clearInterval(timer);
       timer = setInterval(() => {
         h.textContent = [...final].map((c, i) => i < f / 2 ? c : c === " " ? " " : GL[(Math.random() * GL.length) | 0]).join("");
-        if (++f > final.length * 2) { clearInterval(timer); h.textContent = final; }
+        if (++f > final.length * 2) { clearInterval(timer); h.textContent = final; delete h.dataset.orig; }
       }, 28);
     });
   });
