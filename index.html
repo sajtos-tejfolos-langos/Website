@@ -293,7 +293,7 @@
   @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } }
 
   /* shuffling 3D cluster */
-  .cluster .c3:not(.c-photo) { left: 50%; top: 50%; right: auto; bottom: auto; transform: translate(-50%, -50%) translate3d(var(--x, 0px), var(--y, 0px), var(--z, 0px)) rotateZ(var(--r, 0deg)); transition: transform 1.25s cubic-bezier(.76,0,.24,1); }
+  .cluster .c3:not(.c-photo) { left: 50%; top: 50%; right: auto; bottom: auto; transform: translate(-50%, -50%) translate3d(var(--x, 0px), var(--y, 0px), var(--z, 0px)) rotateZ(var(--r, 0deg)); transition: transform 2.2s cubic-bezier(.65,0,.35,1); }
   .cluster .c-photo { z-index: 5; width: 212px; height: 268px; left: 50%; top: 50%; transform: translate(-50%, -50%) translateZ(140px) rotateZ(-3deg); overflow: visible; background: transparent; border-color: transparent; box-shadow: none; }
   .c-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; box-shadow: 0 18px 40px rgba(0,0,0,0.5); transition: opacity 0.5s ease; }
   .c-photo canvas { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }
@@ -318,7 +318,7 @@
   .mq { background: var(--bg); padding: 26px 0 18px; overflow: hidden; border-bottom: 1px solid var(--line); }
   .mq-row { white-space: nowrap; line-height: 1; }
   .mq-row + .mq-row { margin-top: 6px; }
-  .mq-in { display: inline-block; font: 700 clamp(38px, 7.2vw, 104px)/1.05 var(--sans); letter-spacing: -0.04em; color: var(--ink); will-change: transform; }
+  .mq-in { display: inline-block; font: 700 clamp(30px, 4.6vw, 64px)/1.05 var(--sans); letter-spacing: -0.04em; color: var(--ink); will-change: transform; }
   .mq-row.out .mq-in { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
   .mq-in s { display: inline-block; width: 0.42em; height: 0.42em; background: linear-gradient(135deg, #5fb3ff, #4ade80); transform: rotate(45deg) translateY(-0.08em); margin: 0 0.32em; text-decoration: none; }
   html:not(.motion) .mq-row.out { display: none; }
@@ -331,16 +331,13 @@
   .skill-row:hover h3 { color: #fff; }
   .skill-row:hover h3::before { transform: scaleX(1); }
   .skill-row .chip { transition: transform 0.3s cubic-bezier(.2,.8,.2,1), background 0.3s, color 0.3s; }
-  .skill-row:hover .chip { background: var(--ink); color: #fff; border-color: var(--ink); }
-  html.motion .skill-row:hover .chip { transform: translateY(-2px); }
-  html.motion .skill-row:hover .chip:nth-child(2) { transition-delay: .03s } html.motion .skill-row:hover .chip:nth-child(3) { transition-delay: .06s } html.motion .skill-row:hover .chip:nth-child(4) { transition-delay: .09s } html.motion .skill-row:hover .chip:nth-child(5) { transition-delay: .12s }
 
   /* reveals: stagger items, unfold project cards */
   html.motion .reveal .item, html.motion .reveal .skill-row, html.motion .reveal .certs li { opacity: 0; translate: 0 18px; transition: opacity 0.6s ease, translate 0.7s cubic-bezier(.2,.8,.2,1); }
   html.motion .reveal.in .item, html.motion .reveal.in .skill-row, html.motion .reveal.in .certs li { opacity: 1; translate: 0 0; }
   html.motion .reveal.in :is(.item, .skill-row, .certs li):nth-child(2) { transition-delay: .07s } html.motion .reveal.in :is(.item, .skill-row, .certs li):nth-child(3) { transition-delay: .14s } html.motion .reveal.in :is(.item, .skill-row, .certs li):nth-child(4) { transition-delay: .21s } html.motion .reveal.in :is(.item, .skill-row, .certs li):nth-child(5) { transition-delay: .28s } html.motion .reveal.in :is(.item, .skill-row, .certs li):nth-child(n+6) { transition-delay: .35s }
   .projects { perspective: 1200px; }
-  html.motion .reveal .card { opacity: 0; transform: rotateY(-85deg); transform-origin: left center; transition: transform 1s cubic-bezier(.2,.8,.2,1), opacity 0.5s ease; }
+  html.motion .reveal .card { opacity: 0; transform: translateY(16px); transition: transform 1s cubic-bezier(.2,.8,.2,1), opacity 0.5s ease; }
   html.motion .reveal.in .card { opacity: 1; transform: none; }
   html.motion .reveal.in .card:nth-child(2) { transition-delay: .15s } html.motion .reveal.in .card:nth-child(3) { transition-delay: .3s }
   .card { transition: translate 0.3s cubic-bezier(.2,.8,.2,1), box-shadow 0.3s; }
@@ -441,7 +438,6 @@ if(m!=="off")h.classList.add("motion");})();
 <div class="net-band" aria-hidden="true"><canvas id="net"></canvas></div>
 <div class="mq" aria-hidden="true">
   <div class="mq-row" data-dir="-1"><div class="mq-in">SYSTEMS <s></s> NETWORKS <s></s> SECURITY <s></s> AUTOMATION <s></s> CLOUD <s></s> SUPPORT <s></s> </div></div>
-  <div class="mq-row out" data-dir="1"><div class="mq-in">LINUX <s></s> WINDOWS SERVER <s></s> PROXMOX <s></s> CISCO <s></s> FORTINET <s></s> ANSIBLE <s></s> ENTRA ID <s></s> </div></div>
 </div>
 
 <div class="wrap">
@@ -793,7 +789,7 @@ console.log("%clevi@homelab", "color:#1f4e79;font:600 14px monospace", "\nPsst. 
   }
   if (cl) { place(false); addEventListener("resize", () => place(false)); }
   if (!M()) return;
-  if (cl) setInterval(() => { if (document.hidden) return; shift++; place(true); }, 3400);
+  if (cl) setInterval(() => { if (document.hidden) return; shift++; place(false); }, 9000);
 
   /* ---- particle photo: assemble, hold, dissolve, repeat ---- */
   const card = document.querySelector(".c-photo"), img = document.getElementById("ph-img"), cv = document.getElementById("ph-cv");
@@ -825,10 +821,10 @@ console.log("%clevi@homelab", "color:#1f4e79;font:600 14px monospace", "\nPsst. 
   const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   let cyc0 = performance.now() + 900; // starts with intro
   function drawParticles(now) {
-    // cycle: 0-1.8s assemble | 1.8-7s solid | 7-8.4s dissolve | 8.4-9s gone
-    const T = 9000, t = ((now - cyc0) % T + T) % T;
+    // assembles once on load, then stays a normal photo
+    const t = now - cyc0;
     let prog, solid = false;
-    if (now < cyc0) prog = 0; else if (t < 1800) prog = t / 1800; else if (t < 7000) { prog = 1; solid = true; } else if (t < 8400) prog = 1 - (t - 7000) / 1400; else prog = 0;
+    if (t < 0) prog = 0; else if (t < 2000) prog = t / 2000; else { prog = 1; solid = true; }
     if (solid && P.wasSolid) return;
     P.wasSolid = solid;
     card.classList.toggle("solid", solid);
@@ -882,14 +878,14 @@ console.log("%clevi@homelab", "color:#1f4e79;font:600 14px monospace", "\nPsst. 
         .forEach(([j]) => { const k = i < j ? i + "-" + j : j + "-" + i; if (!seen.has(k)) { seen.add(k); links.push([Math.min(i, j), Math.max(i, j)]); } });
     });
     nodes.forEach(n => n.adj = []); links.forEach(([i, j]) => { nodes[i].adj.push(j); nodes[j].adj.push(i); });
-    packets = Array.from({ length: Math.round(links.length * 0.45) }, () => newPacket());
+    packets = Array.from({ length: Math.round(links.length * 0.16) }, () => newPacket());
   }
   function newPacket(from) {
     const a = from ?? (Math.random() * nodes.length) | 0, n = nodes[a], b = n.adj[(Math.random() * n.adj.length) | 0];
-    return { a, b, t: from == null ? Math.random() : 0, sp: 0.006 + Math.random() * 0.008 };
+    return { a, b, t: from == null ? Math.random() : 0, sp: 0.003 + Math.random() * 0.003 };
   }
   if (nc) {
-    nc.addEventListener("pointermove", e => { const r = nc.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let best = -1, bd = 70; nodes.forEach((n, i) => { const d = Math.hypot(n.x - x, n.y - y); if (d < bd) { bd = d; best = i; } }); if (best !== hover && best >= 0) { nodes[best].ping = 1; nodes[best].adj.forEach(() => packets.push(Object.assign(newPacket(best), { sp: 0.03, burst: 1 }))); } hover = best; });
+    nc.addEventListener("pointermove", e => { const r = nc.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let best = -1, bd = 70; nodes.forEach((n, i) => { const d = Math.hypot(n.x - x, n.y - y); if (d < bd) { bd = d; best = i; } }); if (best !== hover && best >= 0) { nodes[best].ping = 1; nodes[best].adj.forEach(() => packets.push(Object.assign(newPacket(best), { sp: 0.018, burst: 1 }))); } hover = best; });
     nc.addEventListener("pointerleave", () => hover = -1);
   }
   function drawNet(now, dt, boost) {
@@ -901,7 +897,7 @@ console.log("%clevi@homelab", "color:#1f4e79;font:600 14px monospace", "\nPsst. 
     if (hover >= 0) { const h = nodes[hover]; nx.strokeStyle = h.col; nx.globalAlpha = 0.6; nx.beginPath(); for (const j of h.adj) { nx.moveTo(h.x, h.y); nx.lineTo(nodes[j].x, nodes[j].y); } nx.stroke(); nx.globalAlpha = 1; }
     for (let k = packets.length - 1; k >= 0; k--) {
       const p = packets[k]; p.t += p.sp * dt * boost;
-      if (p.t >= 1) { const n = nodes[p.b]; n.ping = 1; if (p.burst) { packets.splice(k, 1); continue; } const nxt = newPacket(p.b); p.a = nxt.a; p.b = nxt.b; p.t = 0; }
+      if (p.t >= 1) { const n = nodes[p.b]; if (p.burst) { n.ping = 1; packets.splice(k, 1); continue; } const nxt = newPacket(p.b); p.a = nxt.a; p.b = nxt.b; p.t = 0; }
       const A = nodes[p.a], B = nodes[p.b], x = A.x + (B.x - A.x) * p.t, y = A.y + (B.y - A.y) * p.t;
       nx.drawImage(glow, x - 9, y - 9, 18, 18);
     }
@@ -950,32 +946,18 @@ console.log("%clevi@homelab", "color:#1f4e79;font:600 14px monospace", "\nPsst. 
     if (on(band)) {
       if (P) drawParticles(now);
     }
-    if (on(hb) && nodes.length) drawNet(now, dt, 1 + Math.min(4, Math.abs(vel) * 0.6));
+    if (on(hb) && nodes.length) drawNet(now, dt, 1);
     if (on(mq)) {
-      const sk = Math.max(-12, Math.min(12, -vel * 0.8)).toFixed(2);
+
       for (const r of rows) {
-        r.x += r.dir * (0.7 + Math.abs(vel) * 1.6) * dt;
+        r.x += r.dir * 0.35 * dt;
         if (r.x <= -r.w) r.x += r.w; if (r.x > 0) r.x -= r.w;
-        r.el.style.transform = `translate3d(${r.x.toFixed(1)}px,0,0) skewX(${sk}deg)`;
+        r.el.style.transform = `translate3d(${r.x.toFixed(1)}px,0,0)`;
       }
     }
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
-
-  /* ---- skills: scramble the label on hover ---- */
-  const GL = "!<>-_\\/[]{}=+*^?#01";
-  document.querySelectorAll(".skill-row").forEach(row => {
-    const h = row.querySelector("h3"); let timer = 0;
-    row.addEventListener("mouseenter", () => {
-      if (!h.dataset.orig) h.dataset.orig = h.textContent; // real label, even if re-hovered mid-scramble
-      const final = h.dataset.orig; let f = 0; clearInterval(timer);
-      timer = setInterval(() => {
-        h.textContent = [...final].map((c, i) => i < f / 2 ? c : c === " " ? " " : GL[(Math.random() * GL.length) | 0]).join("");
-        if (++f > final.length * 2) { clearInterval(timer); h.textContent = final; delete h.dataset.orig; }
-      }, 28);
-    });
-  });
 
   /* ---- section reveals ---- */
   if ("IntersectionObserver" in window) {
